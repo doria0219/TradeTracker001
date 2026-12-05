@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>个人交易工作台</title>
+<style>
+:root{--bg:#f5f7fa;--panel:#fff;--text:#1f2937;--muted:#8b95a5;--line:#e8edf2;--blue:#3978f6;--bluebg:#edf4ff;--green:#12a36a;--red:#e45b5b;--shadow:0 8px 30px #172b4d0d}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text)}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;background:none;color:inherit}.app{display:flex;height:100vh;min-height:650px}.sidebar{width:226px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 12px}.brand{font-size:16px;font-weight:700;padding:8px 10px 24px;display:flex;gap:10px;align-items:center}.logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#3978f6,#7b61ff);color:white;display:grid;place-items:center;font-weight:800}.navlabel{font-size:11px;color:#9aa3af;padding:8px 10px}.nav{display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;color:#5b6573;margin:2px 0;text-align:left;width:100%}.nav.active{background:var(--bluebg);color:var(--blue);font-weight:600}.nav .ico{width:18px;text-align:center}.sidebarbottom{margin-top:auto;padding:12px 10px;color:var(--muted);font-size:12px}.main{flex:1;min-width:0;display:flex;flex-direction:column}.topbar{height:60px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px}.crumb{color:var(--muted)}.topactions{display:flex;gap:8px;align-items:center}.content{padding:22px 26px;overflow:auto;flex:1}.heading{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}.title{font-size:21px;font-weight:700}.subtitle{color:var(--muted);font-size:13px;margin-top:4px}.btn{padding:8px 12px;border:1px solid var(--line);border-radius:7px;background:white;color:#465264}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn.small{padding:5px 9px;font-size:12px}.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}.tabs{display:flex;background:#eef1f5;padding:3px;border-radius:8px}.tab{padding:6px 11px;border-radius:6px;color:#697586}.tab.active{background:#fff;color:#273447;box-shadow:0 1px 3px #0001}.search{padding:8px 10px;border:1px solid var(--line);border-radius:7px;width:220px;background:white}.panel{background:white;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}.tablewrap{overflow:auto}.table{border-collapse:collapse;width:100%;min-width:760px}.table th,.table td{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}.table th{background:#fafbfd;color:#788394;font-size:12px;font-weight:500}.table tr:last-child td{border-bottom:0}.ticker{font-weight:650}.ticker small{display:block;color:var(--muted);font-weight:400;margin-top:2px}.noteclip{max-width:480px;color:#485467}.status{display:inline-flex;padding:3px 8px;border-radius:12px;font-size:12px;background:#eef8f3;color:#159363}.muted{color:var(--muted)}.calendar{overflow:auto}.calgrid{display:grid;min-width:940px;grid-template-columns:150px repeat(7,minmax(110px,1fr))}.calhead,.calcell,.tickercol{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px;min-height:76px}.calhead{background:#fafbfd;text-align:center;font-size:12px;color:#778394;position:sticky;top:0;z-index:2}.calhead.today{color:var(--blue);background:#f1f6ff}.tickercol{background:#fbfcfe;position:sticky;left:0;z-index:1;font-weight:600}.calcell{background:white}.event{border-radius:6px;background:#edf4ff;border-left:3px solid #4d86f8;padding:6px 7px;font-size:12px;color:#355eaa;cursor:pointer;margin-bottom:5px;line-height:1.4;overflow-wrap:anywhere}.event.analysis{background:#f1efff;border-left-color:#8b72ed;color:#6250ae}.empty{color:#d4dbe4;font-size:12px}.weeknav{display:flex;align-items:center;gap:8px}.weeklabel{font-weight:600;min-width:145px;text-align:center}.overlay{position:fixed;inset:0;background:#18223045;display:none;z-index:10}.drawer{position:absolute;right:0;top:0;height:100%;width:min(520px,95vw);background:white;box-shadow:-8px 0 30px #0001;display:flex;flex-direction:column}.drawerhead{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.drawerbody{padding:20px 22px;overflow:auto;flex:1}.field{margin-bottom:15px}.field label{display:block;color:#697586;font-size:12px;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:7px;padding:9px 10px;outline:none}.field textarea{min-height:130px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#83aaf9}.drawerfoot{padding:14px 22px;border-top:1px solid var(--line);display:flex;justify-content:space-between}.attachment{display:flex;gap:8px;flex-wrap:wrap}.attachment img{width:84px;height:84px;object-fit:cover;border-radius:7px;border:1px solid var(--line)}.historylist{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}.historyitem{padding:9px;border-radius:7px;background:#f7f9fc;margin:6px 0;font-size:12px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#243246;color:white;padding:9px 16px;border-radius:8px;display:none;z-index:20}.empty-state{text-align:center;padding:50px;color:var(--muted)}@media(max-width:800px){.sidebar{width:68px;padding:12px 8px}.brand{padding:8px 7px 20px}.brandtext,.navlabel,.nav span:not(.ico),.sidebarbottom{display:none}.nav{justify-content:center}.content{padding:16px}.search{width:150px}}
+/* Compact workspace density overrides */
+.sidebar{width:208px;padding:12px 9px}
+.brand{padding:5px 8px 16px;gap:8px}.logo{width:26px;height:26px;border-radius:7px}
+.navlabel{padding:6px 8px}.nav{gap:8px;padding:7px 8px;margin:1px 0;border-radius:6px}
+.sidebarbottom{padding:9px 8px}.topbar{height:48px;padding:0 18px}.content{padding:16px 20px}
+.heading{margin-bottom:12px}.title{font-size:19px}.subtitle{font-size:12px;margin-top:2px}
+.btn{padding:6px 10px;border-radius:6px}.btn.small{padding:4px 7px;font-size:12px}
+.toolbar{margin-bottom:10px;gap:8px}.tabs{padding:2px;border-radius:6px}.tab{padding:5px 9px;border-radius:5px}
+.search{padding:6px 8px;width:200px;border-radius:6px}.panel{border-radius:8px}
+.table th,.table td{padding:8px 10px}.table th{font-size:11px}.noteclip{max-width:440px}
+.calgrid{grid-template-columns:130px repeat(7,minmax(95px,1fr));min-width:830px}
+.calhead,.calcell,.tickercol{padding:7px;min-height:62px}.calhead{font-size:11px}.event{padding:4px 5px;margin-bottom:3px;font-size:11px;line-height:1.35;border-radius:4px}
+.drawerhead{padding:12px 16px}.drawerbody{padding:14px 16px}.field{margin-bottom:11px}.field label{margin-bottom:4px}
+.field input,.field textarea,.field select{padding:7px 8px;border-radius:6px}.field textarea{min-height:105px}
+.drawerfoot{padding:10px 16px}.historylist{margin-top:12px;padding-top:9px}.historyitem{padding:7px;margin:4px 0}
+.empty-state{padding:32px}.weeknav{gap:6px}.weeklabel{min-width:130px}
+@media(max-width:800px){.content{padding:12px}.sidebar{width:60px;padding:9px 6px}.topbar{padding:0 12px}}
+
+/* GitHub Primer-inspired UI refresh — based on V3 */
+:root{
+  --bg:#ffffff;
+  --panel:#ffffff;
+  --text:#1f2328;
+  --muted:#656d76;
+  --line:#d1d9e0;
+  --blue:#0969da;
+  --bluebg:#ddf4ff;
+  --green:#1f883d;
+  --red:#cf222e;
+  --shadow:0 8px 24px rgba(140,149,159,.18);
+}
+body{
+  background:#ffffff;
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Noto Sans,Helvetica,Arial,sans-serif;
+  font-size:14px;
+  line-height:1.5;
+}
+.app{background:#fff;min-height:100vh}
+.sidebar{
+  width:224px;
+  padding:16px 12px;
+  background:#f6f8fa;
+  border-right:1px solid var(--line);
+}
+.brand{font-size:15px;padding:6px 8px 20px;gap:9px;color:#1f2328}
+.logo{
+  width:28px;height:28px;border-radius:6px;
+  background:#24292f;color:#fff;
+}
+.navlabel{
+  color:#656d76;font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.04em;
+  padding:10px 8px 5px;
+}
+.nav{
+  min-height:32px;padding:6px 8px;margin:1px 0;
+  border-radius:6px;color:#1f2328;font-size:13px;gap:9px;
+}
+.nav:hover{background:#eaeef2;color:#1f2328}
+.nav.active{
+  background:#ddf4ff;color:#0969da;
+  box-shadow:inset 2px 0 0 #0969da;
+  font-weight:600;
+}
+.nav:disabled{color:#8c959f;opacity:.75}
+.sidebarbottom{font-size:11px;color:#656d76;border-top:1px solid #d8dee4;padding:10px 8px 2px}
+.topbar{
+  height:52px;padding:0 20px;background:#fff;
+  border-bottom:1px solid var(--line);
+}
+.crumb{font-size:13px;color:#656d76}
+.crumb b{color:#1f2328;font-weight:600}
+.topactions{gap:6px}
+.content{padding:20px 24px;background:#fff}
+.heading{
+  align-items:center;margin-bottom:16px;
+  padding-bottom:14px;border-bottom:1px solid #d8dee4;
+}
+.title{font-size:20px;font-weight:600;letter-spacing:-.02em;color:#1f2328}
+.subtitle{font-size:12px;color:#656d76;margin-top:3px}
+.btn{
+  min-height:32px;padding:5px 12px;
+  border:1px solid rgba(31,35,40,.15);
+  border-radius:6px;background:#f6f8fa;
+  color:#1f2328;font-size:13px;font-weight:500;
+  box-shadow:0 1px 0 rgba(31,35,40,.04);
+}
+.btn:hover{background:#f3f4f6;border-color:#afb8c1}
+.btn:active{background:#ebecf0;box-shadow:inset 0 1px 0 rgba(31,35,40,.08)}
+.btn.primary{
+  background:#1f883d;border-color:rgba(31,35,40,.15);
+  color:#fff;font-weight:600;
+}
+.btn.primary:hover{background:#1a7f37}
+.btn.small{min-height:28px;padding:3px 9px;font-size:12px}
+.toolbar{margin-bottom:12px;gap:10px}
+.tabs{
+  display:flex;gap:0;padding:0;background:transparent;
+  border-bottom:1px solid var(--line);border-radius:0;
+}
+.tab{
+  padding:8px 12px;margin-bottom:-1px;
+  border-radius:0;color:#656d76;
+  border-bottom:2px solid transparent;font-size:13px;
+}
+.tab:hover{color:#1f2328}
+.tab.active{
+  color:#1f2328;background:transparent;
+  border-bottom-color:#fd8c73;
+  box-shadow:none;font-weight:600;
+}
+.search{
+  width:220px;padding:6px 10px;
+  border:1px solid #d1d9e0;border-radius:6px;
+  background:#fff;color:#1f2328;font-size:13px;
+}
+.search:focus,.field input:focus,.field textarea:focus,.field select:focus{
+  border-color:#0969da;outline:2px solid rgba(9,105,218,.25);outline-offset:-1px;
+}
+.panel{
+  background:#fff;border:1px solid var(--line);
+  border-radius:6px;box-shadow:none;
+}
+.tablewrap{background:#fff}
+.table{min-width:760px}
+.table th,.table td{
+  padding:8px 12px;border-bottom:1px solid #d8dee4;
+  color:#1f2328;font-size:13px;
+}
+.table th{
+  background:#f6f8fa;color:#656d76;
+  font-size:12px;font-weight:600;white-space:nowrap;
+}
+.table tbody tr:hover td{background:#f6f8fa}
+.table tr:last-child td{border-bottom:0}
+.ticker{font-weight:600;color:#0969da}
+.ticker small{color:#656d76}
+.noteclip{color:#3d444d;max-width:520px}
+.status{
+  padding:2px 7px;border:1px solid #aceebb;
+  border-radius:2em;background:#dafbe1;color:#1a7f37;
+  font-size:11px;font-weight:500;
+}
+.muted{color:#656d76}
+.calendar{border:1px solid var(--line);border-radius:6px}
+.calgrid{grid-template-columns:130px repeat(7,minmax(95px,1fr));min-width:830px}
+.calhead,.calcell,.tickercol{
+  padding:8px;border-right:1px solid #d8dee4;
+  border-bottom:1px solid #d8dee4;min-height:64px;
+}
+.calhead{background:#f6f8fa;color:#656d76;font-weight:600}
+.calhead.today{color:#0969da;background:#ddf4ff}
+.tickercol{background:#f6f8fa;color:#0969da;font-weight:600}
+.calcell{background:#fff}
+.event{
+  background:#ddf4ff;border:1px solid #b6e3ff;
+  border-left:3px solid #0969da;border-radius:4px;
+  color:#0550ae;padding:4px 6px;font-size:11px;
+}
+.event.analysis{background:#fbefff;border-color:#e6c9f5;border-left-color:#8250df;color:#6639ba}
+.weeklabel{font-size:13px;color:#1f2328}
+.drawer{
+  width:min(500px,95vw);box-shadow:-8px 0 24px rgba(140,149,159,.2);
+}
+.drawerhead{padding:14px 18px;border-bottom:1px solid var(--line)}
+.drawerbody{padding:16px 18px}
+.drawerfoot{padding:12px 18px;border-top:1px solid var(--line);background:#f6f8fa}
+.field{margin-bottom:13px}
+.field label{color:#656d76;font-size:12px;font-weight:600}
+.field input,.field textarea,.field select{
+  border:1px solid #d1d9e0;border-radius:6px;
+  padding:7px 9px;background:#fff;color:#1f2328;font-size:13px;
+}
+.field textarea{min-height:112px}
+.attachment img{border-radius:4px;border-color:var(--line)}
+.historylist{border-top:1px solid var(--line)}
+.historyitem{background:#f6f8fa;border:1px solid #d8dee4;border-radius:6px}
+.overlay{background:rgba(31,35,40,.32)}
+.toast{background:#24292f;border:1px solid rgba(255,255,255,.12);border-radius:6px}
+.empty-state{padding:36px;color:#656d76}
+@media(max-width:800px){
+  .sidebar{width:60px;padding:9px 6px}
+  .content{padding:12px}
+  .topbar{padding:0 12px}
+}
+
+
+/* Cloud sync actions */
+.topactions{display:flex;align-items:center;gap:8px}
+.sync-area{display:flex;align-items:center;gap:9px}
+.sync-btn{color:#1f883d;background:#f6fff8;border-color:#b7dfc2;font-weight:600}
+.sync-btn:hover{background:#eaf8ee;border-color:#8cce9b}
+.sync-time{font-size:11px;color:#656d76;white-space:nowrap}
+.more-wrap{position:relative}
+.more-btn{min-width:66px}
+.more-menu{display:none;position:absolute;right:0;top:calc(100% + 5px);min-width:132px;padding:5px;background:#fff;border:1px solid #d1d9e0;border-radius:7px;box-shadow:0 8px 24px rgba(31,35,40,.14);z-index:30}
+.more-wrap:hover .more-menu,.more-wrap:focus-within .more-menu{display:block}
+.more-menu button{display:block;width:100%;padding:7px 9px;text-align:left;border-radius:5px;font-size:12px;color:#1f2328;white-space:nowrap}
+.more-menu button:hover{background:#f3f4f6}
+.more-menu .danger-item{color:#cf222e}
+.menu-divider{height:1px;background:#d8dee4;margin:4px 2px}
+@media(max-width:800px){.sync-time{display:none}.topactions{gap:5px}}
+
+</style></head>
+<body><div class="app"><aside class="sidebar"><div class="brand"><span class="logo">T</span><span class="brandtext">交易工作台</span></div><div class="navlabel">交易记录</div><button class="nav active" data-module="watch"><span class="ico">◉</span><span>盯盘标的</span></button><button class="nav" data-module="analysis"><span class="ico">▦</span><span>标的追踪笔记</span></button><button class="nav" data-module="instruments"><span class="ico">⌗</span><span>标的维护</span></button><div class="navlabel" style="margin-top:18px">规划中</div><button class="nav" disabled><span class="ico">↗</span><span>交易流水</span></button><button class="nav" disabled><span class="ico">▤</span><span>持仓管理</span></button><button class="nav" disabled><span class="ico">◷</span><span>交易复盘</span></button><div class="sidebarbottom" id="sidebarStatus">Supabase 云端同步 · RLS 用户隔离</div></aside><main class="main"><header class="topbar"><div class="crumb">个人交易管理 / <b id="crumb">盯盘标的</b></div><div class="topactions"><button class="btn small" id="authBtn" onclick="openAuth()">登录</button><div id="syncArea" class="sync-area" style="display:none"><button class="btn small sync-btn" id="syncBtn" onclick="syncToCloud()">↻ 同步到云端</button><span class="sync-time" id="lastSyncText">最近同步：暂无</span></div><div class="more-wrap" id="moreWrap" style="display:none"><button class="btn small more-btn" type="button" aria-haspopup="true">更多 <span aria-hidden="true">▾</span></button><div class="more-menu"><button type="button" onclick="exportData()">导出数据</button><button type="button" onclick="document.getElementById('importfile').click()">导入数据</button><div class="menu-divider"></div><button type="button" class="danger-item" onclick="confirmSignOut()">退出登录</button></div></div><input id="importfile" type="file" accept="application/json" hidden onchange="importData(event)"></div></header><section class="content"><div class="heading"><div><div class="title" id="pageTitle">盯盘标的</div><div class="subtitle" id="pageSubtitle">跟踪关注标的、盘面判断与预期交易计划</div></div><button class="btn primary" onclick="openNew()">＋ 新建记录</button></div><div class="toolbar"><div class="tabs"><button class="tab active" id="tableTab" onclick="setView('table')">表格</button><button class="tab" id="calendarTab" onclick="setView('calendar')">周历</button><button class="tab" id="groupTab" onclick="setView('grouped')">按标的</button></div><div style="display:flex;align-items:center;gap:8px"><input class="search" id="search" placeholder="搜索标的或笔记…" oninput="render()"><div class="weeknav" id="weeknav" style="display:none"><button class="btn small" onclick="shiftWeek(-1)">‹</button><span class="weeklabel" id="weeklabel"></span><button class="btn small" onclick="shiftWeek(1)">›</button><button class="btn small" onclick="goThisWeek()">本周</button></div></div></div><div class="panel" id="view"></div></section></main></div><div class="overlay" id="overlay" onclick="if(event.target===this)closeDrawer()"><div class="drawer"><div class="drawerhead"><strong id="drawerTitle">新增记录</strong><button onclick="closeDrawer()">✕</button></div><div class="drawerbody" id="drawerbody"></div><div class="drawerfoot"><button class="btn" id="deleteBtn" onclick="deleteCurrent()" style="display:none;color:#d9534f">删除记录</button><div style="margin-left:auto;display:flex;gap:8px"><button class="btn" onclick="closeDrawer()">取消</button><button class="btn primary" onclick="saveRecord()">保存</button></div></div></div></div><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://stjmfjflrhvuvlzrbifo.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_ALD0l3VJ_cJoTSIq_w6Pew_XUTklwY0';
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const KEY='personalTradingJournal_v1', INSTRUMENT_KEY='personalTradingInstruments_v1';
+let records=JSON.parse(localStorage.getItem(KEY)||'[]');
+let instruments=JSON.parse(localStorage.getItem(INSTRUMENT_KEY)||'[]');
+let module='watch',viewMode='table',weekOffset=0,editingId=null,files=[],drawerMode='record',editingInstrumentId=null;
+let currentUser=null,cloudReady=false,authBusy=false;
+function saveLocal(){localStorage.setItem(KEY,JSON.stringify(records));localStorage.setItem(INSTRUMENT_KEY,JSON.stringify(instruments))}
+function setCloudStatus(s){document.getElementById('sidebarStatus').textContent=s}
+function formatSyncTime(value){if(!value)return'暂无';const d=new Date(value);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
+function updateAuthUI(){const loggedIn=!!currentUser;document.getElementById('authBtn').style.display=loggedIn?'none':'';document.getElementById('authBtn').textContent='登录';document.getElementById('syncArea').style.display=loggedIn?'flex':'none';document.getElementById('moreWrap').style.display=loggedIn?'block':'none';document.getElementById('lastSyncText').textContent='最近同步：'+formatSyncTime(localStorage.getItem('personalTradingJournal_lastSyncAt'));}
+function markSynced(){const now=new Date().toISOString();localStorage.setItem('personalTradingJournal_lastSyncAt',now);document.getElementById('lastSyncText').textContent='最近同步：'+formatSyncTime(now)}
+function openAuth(){if(currentUser)return;let email=prompt('请输入邮箱');if(!email)return;let password=prompt('请输入密码');if(!password)return;signIn(email.trim(),password)}
+async function signIn(email,password){try{setCloudStatus('正在登录…');let {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;currentUser=data.user;updateAuthUI();await loadCloudData();updateAuthUI();toast('登录成功，云端数据已加载')}catch(e){setCloudStatus('登录失败');alert('登录失败：'+e.message)}}
+function confirmSignOut(){if(confirm('确定退出云端账号？本地缓存会保留。'))signOut()}
+async function signOut(){await supabaseClient.auth.signOut();currentUser=null;cloudReady=false;updateAuthUI();setCloudStatus('已退出 · 本地缓存保留');render()}
+async function syncToCloud(){if(!currentUser){toast('请先登录云端');return}const btn=document.getElementById('syncBtn');btn.disabled=true;btn.textContent='同步中…';try{migrateInstruments();for(const i of instruments)await persistInstrument(i);for(const r of records)await persistRecord(r);cloudReady=true;markSynced();setCloudStatus('云端已同步 · '+currentUser.email);toast('已同步到云端')}catch(e){toast('同步失败：'+e.message);setCloudStatus('云端同步失败')}finally{btn.disabled=false;btn.textContent='↻ 同步到云端'}}
+async function loadCloudData(){
+ const uid=currentUser.id;
+ const [ir,tr,ar]=await Promise.all([
+  supabaseClient.from('instruments').select('*').eq('user_id',uid),
+  supabaseClient.from('trading_notes').select('*').eq('user_id',uid),
+  supabaseClient.from('tracking_notes').select('*').eq('user_id',uid)
+ ]);
+ for(const x of [ir,tr,ar])if(x.error)throw x.error;
+ const cloudInstruments=(ir.data||[]).map(x=>({id:x.id,name:x.name,code:x.code||''}));
+ const instMap=new Map(cloudInstruments.map(x=>[x.id,x]));
+ const cloudRecords=[];
+ (tr.data||[]).forEach(x=>{let i=instMap.get(x.instrument_id);if(i)cloudRecords.push({id:x.id,module:'watch',instrumentId:i.id,ticker:i.name,tickerCode:i.code,date:x.note_date,content:x.content,status:x.status||'',attachments:x.attachments||[],created:x.created_at,updated:x.updated_at})});
+ (ar.data||[]).forEach(x=>{let i=instMap.get(x.instrument_id);if(i)cloudRecords.push({id:x.id,module:'analysis',instrumentId:i.id,ticker:i.name,tickerCode:i.code,date:x.note_date,content:x.content,status:'',attachments:x.attachments||[],created:x.created_at,updated:x.updated_at})});
+ if(!cloudInstruments.length&&!cloudRecords.length&&(instruments.length||records.length)){
+   if(confirm('云端目前没有数据。是否将此浏览器的现有标的与记录首次迁移到云端？请确认本地数据无误。')){await migrateLocalToCloud();return}
+   await supabaseClient.auth.signOut();currentUser=null;updateAuthUI();setCloudStatus('已取消迁移 · 本地数据保留');return;
+ }
+ if((instruments.length||records.length)&&(cloudInstruments.length||cloudRecords.length)){
+   const backupKey='personalTradingJournal_preCloudBackup_'+new Date().toISOString().slice(0,10);
+   localStorage.setItem(backupKey,JSON.stringify({records,instruments}));
+   if(!confirm('检测到本地和云端均有数据。已自动备份本地数据到浏览器（'+backupKey+'）。点击“确定”将以云端数据加载；点击“取消”将保留本地数据并退出云端登录。')){
+     await supabaseClient.auth.signOut();currentUser=null;document.getElementById('authBtn').textContent='登录云端';setCloudStatus('已取消加载云端 · 本地数据保留');return;
+   }
+ }
+ instruments=cloudInstruments;records=cloudRecords;saveLocal();cloudReady=true;markSynced();render();
+}
+async function migrateLocalToCloud(){
+ const uid=currentUser.id;migrateInstruments();
+ if(instruments.length){const rows=instruments.map(i=>({id:i.id,user_id:uid,name:i.name,code:i.code||''}));const {error}=await supabaseClient.from('instruments').upsert(rows);if(error)throw error}
+ for(const r of records){const table=r.module==='watch'?'trading_notes':'tracking_notes';const row={id:r.id,user_id:uid,instrument_id:r.instrumentId,note_date:r.date,content:r.content,status:r.status||null,attachments:r.attachments||[],created_at:r.created,updated_at:r.updated};const {error}=await supabaseClient.from(table).upsert(row);if(error)throw error}
+ cloudReady=true;saveLocal();markSynced();setCloudStatus('云端已连接 · '+currentUser.email);toast('本地数据迁移完成');render()
+}
+async function persistInstrument(i){if(!currentUser)return;const {error}=await supabaseClient.from('instruments').upsert({id:i.id,user_id:currentUser.id,name:i.name,code:i.code||''});if(error)throw error}
+async function persistRecord(r){if(!currentUser)return;const table=r.module==='watch'?'trading_notes':'tracking_notes';const row={id:r.id,user_id:currentUser.id,instrument_id:r.instrumentId,note_date:r.date,content:r.content,status:r.status||null,attachments:r.attachments||[],created_at:r.created,updated_at:r.updated};const {error}=await supabaseClient.from(table).upsert(row);if(error)throw error}
+async function removeCloudRecord(r){if(!currentUser)return;const table=r.module==='watch'?'trading_notes':'tracking_notes';const {error}=await supabaseClient.from(table).delete().eq('id',r.id).eq('user_id',currentUser.id);if(error)throw error}
+async function removeCloudInstrument(id){if(!currentUser)return;const {error}=await supabaseClient.from('instruments').delete().eq('id',id).eq('user_id',currentUser.id);if(error)throw error}
+function current(){return records.filter(r=>r.module===module)}
+function setModule(m){module=m;viewMode=m==='analysis'?'calendar':'table';weekOffset=0;document.querySelectorAll('.nav[data-module]').forEach(n=>n.classList.toggle('active',n.dataset.module===m));let title=m==='watch'?'盯盘标的':m==='analysis'?'标的追踪笔记':'标的维护';document.getElementById('crumb').textContent=title;document.getElementById('pageTitle').textContent=title;document.getElementById('pageSubtitle').textContent=m==='watch'?'跟踪关注标的、盘面判断与预期交易计划':m==='analysis'?'按交易日沉淀走势分析、关键价位与操作思路':'统一维护标的名称与代码，供所有记录模块引用';document.getElementById('tableTab').style.display=m==='analysis'||m==='instruments'?'none':'';document.getElementById('calendarTab').style.display=m==='instruments'?'none':'';document.getElementById('groupTab').style.display=m==='watch'?'':'none';document.querySelector('.heading>.btn.primary').style.display=m==='instruments'?'none':'';document.querySelector('.toolbar').style.display=m==='instruments'?'none':'flex';render()}
+document.querySelectorAll('.nav[data-module]').forEach(n=>n.onclick=()=>setModule(n.dataset.module));
+function setView(v){viewMode=v;render()}function shiftWeek(d){weekOffset+=d;render()}function goThisWeek(){weekOffset=0;render()}
+function weekDates(){let now=new Date();now.setDate(now.getDate()+weekOffset*7);let day=(now.getDay()+6)%7;now.setDate(now.getDate()-day);return Array.from({length:7},(_,i)=>{let x=new Date(now);x.setDate(now.getDate()+i);return x})}
+function fmt(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}function dateLabel(d){return `${d.getMonth()+1}/${d.getDate()}`}function weekLabel(ds){return `${ds[0].getFullYear()}年${ds[0].getMonth()+1}月${ds[0].getDate()}日 – ${ds[6].getMonth()+1}月${ds[6].getDate()}日`}
+function render(){if(module==='instruments'){renderInstruments();return}let q=document.getElementById('search').value.toLowerCase().trim();if(module==='analysis')viewMode='calendar';document.getElementById('tableTab').classList.toggle('active',viewMode==='table');document.getElementById('calendarTab').classList.toggle('active',viewMode==='calendar');document.getElementById('groupTab').classList.toggle('active',viewMode==='grouped');document.getElementById('groupTab').style.display=module==='watch'?'':'none';document.getElementById('weeknav').style.display=viewMode==='calendar'?'flex':'none';let rs=current().filter(r=>!q||r.ticker.toLowerCase().includes(q)||r.content.toLowerCase().includes(q));if(viewMode==='table')renderTable(rs);else if(viewMode==='grouped'&&module==='watch')renderGrouped(rs);else renderCalendar(rs)}
+function renderTable(rs){let latest={};rs.forEach(r=>{if(!latest[r.ticker]||new Date(r.updated)>new Date(latest[r.ticker].updated))latest[r.ticker]=r});let arr=Object.values(latest).sort((a,b)=>a.ticker.localeCompare(b.ticker));let html=`<div class="tablewrap"><table class="table"><thead><tr><th style="width:160px">标的</th><th>最新笔记内容</th><th style="width:120px">状态</th><th style="width:150px">更新时间</th><th style="width:90px">操作</th></tr></thead><tbody>`;arr.forEach(r=>html+=`<tr><td><div class="ticker">${esc(r.ticker)}</div><small class="muted">${records.filter(x=>x.module===module&&x.ticker===r.ticker).length} 条记录</small></td><td><div class="noteclip">${esc(r.content)}</div>${r.attachments?.length?`<small class="muted">📎 ${r.attachments.length} 个附件</small>`:''}</td><td><span class="status">${esc(r.status||'分析记录')}</span></td><td class="muted">${dateTime(r.updated)}</td><td><button class="btn small" onclick="openEdit('${r.id}')">查看</button></td></tr>`);if(!arr.length)html+=`<tr><td colspan="5"><div class="empty-state">暂无记录，点击右上角新建</div></td></tr>`;html+='</tbody></table></div>';document.getElementById('view').innerHTML=html}
+function renderGrouped(rs){let tickers=[...new Set(rs.map(r=>r.ticker))].sort((a,b)=>a.localeCompare(b));let h='<div style="padding:16px">';if(!tickers.length){h+='<div class="empty-state">暂无记录</div>'}tickers.forEach(t=>{let arr=rs.filter(r=>r.ticker===t).sort((a,b)=>new Date(b.updated||b.created)-new Date(a.updated||a.created));h+=`<section style="border:1px solid var(--line);border-radius:9px;margin-bottom:14px;overflow:hidden"><div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#fafbfd;border-bottom:1px solid var(--line)"><div class="ticker">${esc(t)} <small>${arr.length} 条记录</small></div><button class="btn small" onclick="openNewForTicker('${esc(t)}')">＋ 新增</button></div><div>`;arr.forEach(r=>{h+=`<div style="display:flex;gap:14px;padding:13px 14px;border-bottom:1px solid var(--line);align-items:flex-start"><div style="width:120px;flex-shrink:0;color:var(--muted);font-size:12px">${dateTime(r.updated||r.created)}<div style="margin-top:3px">${esc(r.date||'')}</div></div><div style="flex:1;min-width:0"><div class="noteclip" style="max-width:none;white-space:pre-wrap">${esc(r.content)}</div>${r.attachments?.length?`<div class="muted" style="font-size:12px;margin-top:5px">📎 ${r.attachments.length} 个附件</div>`:''}</div><button class="btn small" onclick="openEdit('${r.id}')">查看 / 编辑</button></div>`});h+='</div></section>'});h+='</div>';document.getElementById('view').innerHTML=h}
+function openNewForTicker(t){openNew();let inst=instruments.find(x=>x.name===t);document.getElementById('fTicker').value=inst?.id||''}
+function renderCalendar(rs){let ds=weekDates();document.getElementById('weeklabel').textContent=weekLabel(ds);let tickers=[...new Set(rs.map(r=>r.ticker))].sort((a,b)=>a.localeCompare(b));let h='<div class="calendar"><div class="calgrid"><div class="calhead" style="text-align:left">标的 / 日期</div>'+ds.map((d,i)=>`<div class="calhead ${fmt(d)===fmt(new Date())?'today':''}">${['周一','周二','周三','周四','周五','周六','周日'][i]}<br>${dateLabel(d)}</div>`).join('');tickers.forEach(t=>{h+=`<div class="tickercol">${esc(t)}</div>`;ds.forEach(d=>{let cell=rs.filter(r=>r.ticker===t&&r.date===fmt(d)).sort((a,b)=>new Date(a.updated)-new Date(b.updated));h+='<div class="calcell">'+cell.map(r=>`<div class="event ${module==='analysis'?'analysis':''}" onclick="openEdit('${r.id}')" title="点击查看详情">${esc(r.content.slice(0,65))}${r.content.length>65?'…':''}</div>`).join('')+'</div>'})});if(!tickers.length)h+='<div class="empty-state" style="grid-column:span 8">本周暂无记录</div>';h+='</div></div>';document.getElementById('view').innerHTML=h}
+function openNew(){editingId=null;drawerMode='record';files=[];showDrawer({module,ticker:'',date:fmt(new Date()),content:'',status:module==='watch'?'关注中':'',attachments:[]})}
+function openEdit(id){editingId=id;drawerMode='record';let r=records.find(x=>x.id===id);files=[...(r.attachments||[])];showDrawer(r)}
+function showDrawer(r){document.getElementById('drawerTitle').textContent=editingId?'记录详情 / 编辑':'新建记录';document.getElementById('deleteBtn').style.display=editingId?'':'none';let selected=instruments.find(x=>x.name===r.ticker||x.id===r.instrumentId)?.id||'';document.getElementById('drawerbody').innerHTML=`<div class="field"><label>标的（从标的库选择）</label><select id="fTicker"><option value="">请选择标的</option>${instruments.map(x=>`<option value="${x.id}" ${selected===x.id?'selected':''}>${esc(x.name)}${x.code?'（'+esc(x.code)+'）':''}</option>`).join('')}</select>${!instruments.length?'<small class="muted">请先到「标的维护」添加标的</small>':''}</div><div class="field"><label>记录日期</label><input id="fDate" type="date" value="${r.date||fmt(new Date())}"></div>${module==='watch'?`<div class="field"><label>状态</label><select id="fStatus"><option ${r.status==='关注中'?'selected':''}>关注中</option><option ${r.status==='已完成'?'selected':''}>已完成</option><option ${r.status==='已归档'?'selected':''}>已归档</option></select></div>`:''}<div class="field"><label>${module==='watch'?'笔记内容 / 预期操作':'走势分析 / 关键价位 / 操作思路'}</label><textarea id="fContent" placeholder="记录你的判断、关注点、预期走势和交易计划…">${esc(r.content||'')}</textarea></div><div class="field"><label>附件（图片）</label><input type="file" id="fFiles" accept="image/*" multiple onchange="addFiles(event)"><div class="attachment" id="attachPreview" style="margin-top:9px">${files.map((f,i)=>`<div><img src="${f.data}" title="${esc(f.name)}"><button class="btn small" onclick="removeFile(${i})">移除</button></div>`).join('')}</div></div>${editingId?`<div class="muted" style="font-size:12px">创建时间：${dateTime(r.created)}<br>最近更新：${dateTime(r.updated)}</div>`:''}${module==='watch'&&editingId?`<div class="historylist"><b>历史记录</b>${records.filter(x=>x.module===module&&x.ticker===r.ticker&&x.id!==r.id).sort((a,b)=>new Date(b.updated)-new Date(a.updated)).map(x=>`<div class="historyitem"><b>${x.date}</b> · ${esc(x.content.slice(0,140))}${x.content.length>140?'…':''}</div>`).join('')||'<div class="muted" style="padding:8px">暂无历史版本</div>'}</div>`:''}`;document.getElementById('overlay').style.display='block'}
+function closeDrawer(){document.getElementById('overlay').style.display='none';document.querySelector('.drawerfoot div button.btn.primary').onclick=saveRecord;document.querySelector('.drawerfoot div button.btn').onclick=closeDrawer;drawerMode='record'}
+function addFiles(e){let arr=[...e.target.files];arr.forEach(file=>{let reader=new FileReader();reader.onload=()=>{files.push({name:file.name,data:reader.result});refreshAttach()};reader.readAsDataURL(file)})}
+function refreshAttach(){let el=document.getElementById('attachPreview');if(el)el.innerHTML=files.map((f,i)=>`<div><img src="${f.data}" title="${esc(f.name)}"><button class="btn small" onclick="removeFile(${i})">移除</button></div>`).join('')}
+function removeFile(i){files.splice(i,1);refreshAttach()}
+async function saveRecord(){let instrumentId=document.getElementById('fTicker').value,inst=instruments.find(x=>x.id===instrumentId),ticker=inst?.name||'',date=document.getElementById('fDate').value,content=document.getElementById('fContent').value.trim();if(!inst||!content){toast('请选择标的并填写笔记内容');return}let now=new Date().toISOString();let r;if(editingId){r=records.find(x=>x.id===editingId);Object.assign(r,{instrumentId:inst.id,ticker,tickerCode:inst.code||'',date,content,status:document.getElementById('fStatus')?.value||r.status,attachments:files,updated:now})}else{r={id:crypto.randomUUID(),module,instrumentId:inst.id,ticker,tickerCode:inst.code||'',date,content,status:document.getElementById('fStatus')?.value||'',attachments:files,created:now,updated:now};records.push(r)}saveLocal();try{if(currentUser)await persistRecord(r);closeDrawer();render();toast(currentUser?'已保存并同步云端':'已保存到本地')}catch(e){toast('本地已保存，云端同步失败：'+e.message)}}
+async function deleteCurrent(){if(!editingId)return;if(!confirm('确认删除这条记录？删除后无法恢复。'))return;let r=records.find(x=>x.id===editingId);try{await removeCloudRecord(r);records=records.filter(x=>x.id!==editingId);saveLocal();closeDrawer();render();toast('已删除')}catch(e){toast('云端删除失败：'+e.message)}}
+function exportData(){let blob=new Blob([JSON.stringify({records,instruments},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='交易工作台完整备份.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);if(Array.isArray(d)){records=d}else if(Array.isArray(d.records)){records=d.records;instruments=Array.isArray(d.instruments)?d.instruments:[]}else throw Error();migrateInstruments();saveLocal();render();toast('导入成功；登录后可迁移至云端')}catch{toast('文件格式不正确')}e.target.value=''};reader.readAsText(file)}
+function migrateInstruments(){let byName=new Map(instruments.map(x=>[x.name,x]));records.forEach(r=>{if(!r.ticker)return;let inst=byName.get(r.ticker);if(!inst){inst={id:crypto.randomUUID(),name:r.ticker,code:r.tickerCode||''};instruments.push(inst);byName.set(inst.name,inst)}r.instrumentId=inst.id;r.tickerCode=inst.code||r.tickerCode||''})}
+function renderInstruments(){let q=document.getElementById('search').value.toLowerCase().trim();let arr=instruments.filter(x=>!q||x.name.toLowerCase().includes(q)||(x.code||'').toLowerCase().includes(q));let h=`<div class="tablewrap"><div style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)"><div class="muted">共 ${instruments.length} 个标的 · 新建记录时只能从此处选择</div><button class="btn primary small" onclick="openInstrumentEditor()">＋ 添加标的</button></div><table class="table"><thead><tr><th>标的名称</th><th>代码</th><th>关联记录</th><th style="width:150px">操作</th></tr></thead><tbody>`;arr.forEach(x=>{let count=records.filter(r=>r.instrumentId===x.id||r.ticker===x.name).length;h+=`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.code||'—')}</td><td>${count}</td><td><button class="btn small" onclick="openInstrumentEditor('${x.id}')">编辑</button> <button class="btn small" style="color:#d9534f" onclick="deleteInstrument('${x.id}')">删除</button></td></tr>`});if(!arr.length)h+=`<tr><td colspan="4"><div class="empty-state">暂无标的，请点击「添加标的」</div></td></tr>`;h+='</tbody></table></div>';document.getElementById('view').innerHTML=h}
+function openInstrumentEditor(id=''){drawerMode='instrument';editingInstrumentId=id;let x=instruments.find(i=>i.id===id)||{name:'',code:''};document.getElementById('drawerTitle').textContent=id?'编辑标的':'添加标的';document.getElementById('deleteBtn').style.display='none';document.getElementById('drawerbody').innerHTML=`<div class="field"><label>标的名称 <span style="color:var(--red)">*</span></label><input id="iName" maxlength="60" value="${esc(x.name)}" placeholder="例如：英伟达、黄金、沪深300"></div><div class="field"><label>标的代码（选填）</label><input id="iCode" maxlength="40" value="${esc(x.code||'')}" placeholder="例如：NVDA、XAUUSD、510300"></div><div class="muted" style="font-size:12px">保存后，该标的即可在「盯盘标的」和「标的追踪笔记」中被选择。</div>`;document.querySelector('.drawerfoot div button.btn.primary').onclick=saveInstrument;document.querySelector('.drawerfoot div button.btn').onclick=closeDrawer;document.getElementById('overlay').style.display='block'}
+async function saveInstrument(){let name=document.getElementById('iName').value.trim(),code=document.getElementById('iCode').value.trim();if(!name){toast('请填写标的名称');return}if(instruments.some(x=>x.name.toLowerCase()===name.toLowerCase()&&x.id!==editingInstrumentId)){toast('标的名称已存在');return}let old=instruments.find(x=>x.id===editingInstrumentId);let i;if(old){let oldName=old.name;old.name=name;old.code=code;records.filter(r=>r.instrumentId===old.id||r.ticker===oldName).forEach(r=>{r.instrumentId=old.id;r.ticker=name;r.tickerCode=code});i=old}else{i={id:crypto.randomUUID(),name,code};instruments.push(i)}saveLocal();try{if(currentUser){await persistInstrument(i);for(const r of records.filter(x=>x.instrumentId===i.id))await persistRecord(r)}closeDrawer();document.querySelector('.drawerfoot div button.btn.primary').onclick=saveRecord;document.querySelector('.drawerfoot div button.btn').onclick=closeDrawer;render();toast(currentUser?'标的已保存并同步云端':'标的已保存')}catch(e){toast('本地已保存，云端同步失败：'+e.message)}}
+async function deleteInstrument(id){let x=instruments.find(i=>i.id===id);let used=records.some(r=>r.instrumentId===id||r.ticker===x?.name);if(used){toast('该标的已有记录，暂不能删除');return}if(confirm('确认删除标的「'+x.name+'」？')){try{await removeCloudInstrument(id);instruments=instruments.filter(i=>i.id!==id);saveLocal();render();toast('已删除')}catch(e){toast('删除失败：'+e.message)}}}
+function dateTime(s){if(!s)return'-';let d=new Date(s);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',3000)}
+async function init(){migrateInstruments();saveLocal();render();updateAuthUI();const {data:{session}}=await supabaseClient.auth.getSession();if(session){currentUser=session.user;updateAuthUI();try{await loadCloudData();setCloudStatus('云端已连接 · '+currentUser.email)}catch(e){setCloudStatus('云端连接失败');alert('云端加载失败：'+e.message)}}}
+supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'&&currentUser){currentUser=null;cloudReady=false;updateAuthUI()}});
+migrateInstruments();saveLocal();render();init();
+</script></body></html>
