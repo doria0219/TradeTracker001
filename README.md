@@ -4,4 +4,4 @@
 
 ## 在线使用
 
-[🚀 打开交易工作台](https://doria0219.github.io/TradeTracker001/)
+[🚀 打开交易工作台](https://doria0219.github.io/TradeTracker001/index.html)
