@@ -286,7 +286,7 @@ body{
 .sort-item-name{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:500;font-size:13px}.sort-item-name small{display:block;color:var(--muted);font-weight:400;font-size:11px}
 .sort-arrows{display:flex;gap:4px}.sort-arrows .btn{min-width:28px;padding:2px 5px}.sort-dialog button:disabled{opacity:.45;cursor:not-allowed}
 .sort-foot{border-top:1px solid var(--line);background:#f6f8fa;justify-content:flex-end}.sort-empty{padding:24px;text-align:center;color:var(--muted);font-size:13px}
-.ticker-search{margin-bottom:6px}.inst-table th:nth-child(4){min-width:105px}#fTickerResult:empty{display:none}
+.inst-table th:nth-child(4){min-width:105px}
 select:not([multiple]){
  -webkit-appearance:none!important;appearance:none!important;padding-right:32px!important;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6' fill='none' stroke='%2359606b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
@@ -325,8 +325,121 @@ select:not([multiple]){
 .observe-row strong{font-size:13px;font-weight:500;overflow-wrap:anywhere}
 .observe-row small{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
 .observe-summary{margin:10px 0;color:var(--muted);font-size:12px}
+.ticker-picker{position:relative}
+.ticker-picker::after{content:"";position:absolute;pointer-events:none;right:14px;top:calc(50% - 5px);width:6px;height:6px;border:solid #656d76;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.ticker-picker:has([aria-expanded=true])::after{transform:rotate(225deg);margin-top:3px}
+.field #tickerInput{padding-right:34px;text-overflow:ellipsis}
+#tickerList{position:absolute;top:calc(100% + 4px);inset-inline:0;z-index:25;background:white;border:1px solid #d0d7de;border-radius:7px;box-shadow:0 6px 18px #1f232824;padding:4px;max-height:min(280px,40vh);overflow:auto;overscroll-behavior:contain}
+#tickerList [role=option]{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:4px;cursor:pointer;font-size:13px;overflow-wrap:anywhere}
+#tickerList [role=option]:hover,#tickerList .active{background:#eaf3ff}
+#tickerList [aria-selected=true]{color:#0969da;font-weight:600}
+#tickerList small{font-size:12px;font-weight:400;color:#656d76;margin-left:auto;text-align:right}
+#tickerList .no-match{padding:14px;text-align:center;color:#656d76;font-size:13px}
+.auth-error{color:#656d76;font-size:12px;line-height:1.5;min-height:0;overflow-wrap:anywhere}.auth-error:empty{display:none}
+#cacheInfo{display:block;color:#656d76;font-size:11px;line-height:1.5;margin-top:4px}#cacheInfo:empty{display:none}
+#syncBtn.pending::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#d97706;margin-right:6px}#syncBtn{white-space:nowrap}
+.watch-history-row{cursor:pointer}.watch-table .watch-history-row:hover td{background:#f6faff}
+.watch-history-row:focus-visible{outline:2px solid #0969da;outline-offset:-2px}
+#watchHistory{width:min(550px,96vw)}
+#historyTitle{overflow-wrap:anywhere}#historyCount{font-size:12px;color:var(--muted);margin-top:3px}
+#historyBody{padding:0 18px 18px}
+.history-note{padding:16px 0;border-bottom:1px solid var(--line)}
+.history-note header{display:flex;align-items:center;gap:8px;font-size:13px}
+.history-note header button{margin-left:auto;color:#0969da;font-size:12px}
+.history-copy{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:14px;margin-top:8px}
+.history-file{display:flex;gap:6px;align-items:center;margin-top:7px;color:#0969da;font-size:12px;text-align:left;overflow-wrap:anywhere}
+button.history-photo{display:block;width:100%;padding:0;margin-top:10px;cursor:zoom-in}
+.history-photo img{display:block;width:100%;max-height:340px;object-fit:contain;background:#f6f8fa;border:1px solid var(--line);border-radius:6px}
+#photoView{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#101317f7;color:white;overflow:hidden}
+#photoView[open]{display:flex;flex-direction:column}
+#photoView::backdrop{background:#101317}
+#photoView header{display:flex;align-items:center;gap:12px;padding:10px 16px;font-size:13px}
+#photoCaption{flex:1;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#photoView button{padding:6px 10px;border-radius:6px;color:white;white-space:nowrap}
+#photoView button:hover{background:#ffffff25}
+#photoStage{flex:1;min-height:0;display:flex;overflow:auto;overscroll-behavior:contain;padding:0 12px 12px}
+#photoStage img{margin:auto;max-width:100%;max-height:100%;flex:none;cursor:zoom-in}
+#photoStage.zoom img{max-width:none;max-height:none;cursor:zoom-out}
+
+.phone-only{display:none}
+#phoneMenu{margin:0;padding:0;border:0;width:min(285px,84vw);max-width:none;height:100%;max-height:none;overflow:auto}
+#phoneMenu::backdrop{background:#1f232852}
+@media(max-width:760px),(max-height:500px) and (max-width:950px) and (pointer:coarse){
+ .phone-only{display:inline-flex;align-items:center;justify-content:center}
+ .app{min-height:0;height:100vh;height:100dvh}.main{min-width:0;min-height:0}
+ .app>.sidebar{display:none}
+ #phoneMenu .sidebar{display:flex;width:100%;min-height:100%;padding:12px;overflow-wrap:anywhere}
+ #phoneMenu .brandtext,#phoneMenu .navlabel,#phoneMenu .nav span:not(.ico),#phoneMenu .sidebarbottom{display:block}
+ #phoneMenu .brand{padding:6px 5px 18px}#phoneMenu .nav{justify-content:flex-start;height:44px;font-size:15px}
+ #phoneMenu .menu-close{position:absolute;right:10px;top:12px;font-size:22px;width:36px;height:36px}
+ .topbar{padding:0 10px 0 5px;gap:5px;flex-shrink:0;position:relative;z-index:8}
+ #menuTrigger{height:42px;width:40px;flex:none;font-size:20px}
+ .crumb{font-size:0;flex:1;min-width:0}.crumb b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .sync-time,.subtitle,.heading>div{display:none}
+ .topactions{gap:5px;flex-shrink:0}.topactions .btn{min-width:0;padding:6px 8px;font-size:12px}
+ .more-menu button{padding:12px;font-size:14px}.more-wrap.phone-open .more-menu{display:block}
+ .content{position:relative;padding:0 0 max(24px,env(safe-area-inset-bottom));overflow-x:hidden;overscroll-behavior:contain}
+ .heading{position:absolute;right:12px;top:6px;border:0;padding:0;margin:0}
+ .heading>.btn{font-size:12px;padding:6px 9px}
+ .toolbar{margin:0;flex-wrap:wrap;gap:6px;padding:0 12px;border-bottom:1px solid var(--line)}
+ .tabs{border:0}.tab{padding:12px 9px;font-size:14px}
+ .toolbar>div:last-child:has(#search:not([style*="display: none"])){width:100%;flex-wrap:wrap;padding-bottom:8px}
+ .toolbar .search,.weeknav{width:100%}.weeknav{justify-content:space-between;gap:4px}.weeklabel{min-width:0;font-size:12px}
+ .panel{border:0;border-radius:0;min-width:0}
+ .watch-sections{padding:10px 12px 6px;border:0;gap:5px}.watch-section-tabs button{font-size:14px;padding:6px 12px}
+ .watch-section-tools small,.category-nav,.watch-filterbar>.muted{display:none}
+ .category-main{border:0;width:100%}.watch-filterbar{padding:4px 12px 10px}
+ .watch-filter-controls{width:100%;gap:8px}
+ .watch-filter-controls #watchSearch{flex:1;min-width:0;width:0;height:36px;font-size:16px}
+ .watch-filter-controls label,.watch-filter-controls .reset-filters{display:none}
+ .watch-filter-controls.expanded label,.watch-filter-controls.expanded .reset-filters{display:flex}
+ .watch-filter-controls.expanded #watchSearch{flex-basis:calc(100% - 80px)}
+ .watch-filter-controls.expanded label{flex:1;min-width:0;gap:4px}
+ .watch-filter-controls select{flex:1;min-width:0;width:64px;min-height:34px}
+ .watch-filter-controls .phone-only{min-height:36px;min-width:66px}
+ .watch-table,.watch-table tbody,.watch-table tr,.watch-table td{display:block;width:100%;min-width:0}
+ .watch-table colgroup,.watch-table thead,.watch-table .watch-history-row td:last-child,.watch-count,.watch-table .watch-tag:not(.tag-held){display:none}
+ .watch-table .watch-history-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px 8px;padding:13px 15px;border-bottom:1px solid var(--line)}
+ .watch-table .watch-history-row:active{background:#f6f8fa}
+ .watch-table .watch-history-row td{border:0;padding:0;width:auto;min-width:0;background:transparent!important}
+ .watch-table .watch-history-row td:first-child{display:flex;align-items:center;gap:7px}
+ .watch-name{margin:0;min-width:0}.watch-name .ticker{font-size:16px;color:#1f2328;line-height:1.4}
+ .watch-tags{flex:none}.watch-tags .tag-held{font-size:11px;line-height:17px}
+ .watch-table .watch-history-row td:nth-child(2){grid-row:2;grid-column:1/-1}
+ .watch-table .watch-history-row td:nth-child(3){grid-column:2;grid-row:1;color:#656d76;font-size:12px}
+ .watch-table .watch-history-row td:nth-child(3):after{content:'›';margin-left:8px;color:#8c959f;font-size:17px;vertical-align:-1px}
+ .watch-table .noteclip{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:15px;line-height:1.6;color:#343b43}
+ .watch-table .category-group td{padding:6px 15px;font-size:12px;color:#59636e}
+ .watch-table .watch-attachment{font-size:12px}
+ #watchHistory,.drawer,.sort-dialog{width:100%;max-width:100vw;border:0}
+ #watchHistory .sort-head{padding:9px 12px 9px 5px;gap:6px}
+ #historyBack{font-size:30px;width:40px;height:42px;flex:none}
+ #watchHistory .sort-close{display:none}#historyBody{padding:0 16px 30px}
+ #historyTitle{font-size:16px}.history-copy{font-size:16px;line-height:1.65}
+ .history-note header button{padding:6px;font-size:14px}
+ #historyAdd{min-height:36px}.history-photo img{max-height:45vh}
+ .field input,.field textarea,.field select,.auth-field input,.observe-search,.inst-actions input{font-size:16px}
+ .drawerfoot,.sort-foot{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+ .inst-actions{width:100%}.inst-actions #instSearch{width:100%}
+ .auth-dialog{max-width:calc(100vw - 28px)}
+}
+@media(max-width:360px){.tab{padding-inline:6px}.topactions .btn{padding-inline:5px}.watch-section-tabs button{padding-inline:8px}.watch-filter-controls.expanded label{flex-basis:45%}}
+@media(max-width:760px){.more-wrap:not(.phone-open) .more-menu{display:none}.watch-filter-controls.expanded select{min-width:0}}
+#marketRail{display:none}
+@media(max-width:760px),(max-height:500px) and (max-width:950px) and (pointer:coarse){
+ #marketRail{position:fixed;right:max(5px,env(safe-area-inset-right));top:calc(50% + 26px);transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;padding:4px 2px;border:1px solid #d8e0e9;background:#fffffffa;box-shadow:0 2px 9px #1f232813;border-radius:18px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+ #marketRail button{position:relative;display:grid;place-items:center;width:28px;height:clamp(21px,calc((100dvh - 112px) / var(--markets)),34px);padding:0;font-size:13px;font-weight:550;color:#576574;line-height:1;-webkit-tap-highlight-color:transparent}
+ #marketRail button span{width:25px;height:min(25px,100%);display:grid;place-items:center;border-radius:50%}
+ #marketRail button[aria-current] span{background:#0969da;color:#fff}
+ #marketRail output{pointer-events:none;position:absolute;right:calc(100% + 10px);transform:translateY(-50%);padding:7px 12px;color:white;background:#24292feF;white-space:nowrap;font-size:14px;font-weight:500;border-radius:8px;box-shadow:0 2px 6px #0002}
+ #view:has(#marketRail) .watch-table .watch-history-row{padding-right:calc(45px + env(safe-area-inset-right))}
+ #view:has(#marketRail) .watch-table .watch-history-row td:nth-child(3):after{display:none}
+ #view:has(#marketRail) .watch-filterbar{padding-right:45px}
+ #view:has(#marketRail) .watch-sections{padding-right:45px}
+ #view:has(#marketRail) .watch-table{margin-bottom:var(--rail-space,0px)}
+}
 </style></head>
-<body><div class="app"><aside class="sidebar"><div class="brand"><span class="logo">T</span><span class="brandtext">交易工作台</span></div><div class="navlabel">交易记录</div><button class="nav active" data-module="watch"><span class="ico">◉</span><span>盯盘标的</span></button><button class="nav" data-module="analysis"><span class="ico">▦</span><span>标的追踪笔记</span></button><button class="nav" data-module="instruments"><span class="ico">⌗</span><span>标的维护</span></button><div class="navlabel" style="margin-top:18px">规划中</div><button class="nav" disabled><span class="ico">↗</span><span>交易流水</span></button><button class="nav" disabled><span class="ico">▤</span><span>持仓管理</span></button><button class="nav" disabled><span class="ico">◷</span><span>交易复盘</span></button><div class="sidebarbottom" id="sidebarStatus">Supabase 云端同步 · RLS 用户隔离</div></aside><main class="main"><header class="topbar"><div class="crumb">个人交易管理 / <b id="crumb">盯盘标的</b></div><div class="topactions"><button class="btn small" id="authBtn" onclick="openAuth()">登录</button><div id="syncArea" class="sync-area" style="display:none"><button class="btn small sync-btn" id="syncBtn" onclick="syncToCloud()">↻ 同步到云端</button><span class="sync-time" id="lastSyncText">最近同步：暂无</span></div><div class="more-wrap" id="moreWrap" style="display:none"><button class="btn small more-btn" type="button" aria-haspopup="true">更多 <span aria-hidden="true">▾</span></button><div class="more-menu"><button type="button" onclick="exportData()">导出数据</button><button type="button" onclick="document.getElementById('importfile').click()">导入数据</button><div class="menu-divider"></div><button type="button" class="danger-item" onclick="confirmSignOut()">退出登录</button></div></div><input id="importfile" type="file" accept="application/json" hidden onchange="importData(event)"></div></header><section class="content"><div class="heading"><div><div class="title" id="pageTitle">盯盘标的</div><div class="subtitle" id="pageSubtitle">跟踪关注标的、盘面判断与预期交易计划</div></div><button class="btn primary" onclick="openNew()">＋ 新建记录</button></div><div class="toolbar"><div class="tabs"><button class="tab active" id="tableTab" onclick="setView('table')">表格</button><button class="tab" id="calendarTab" onclick="setView('calendar')">周历</button><button class="tab" id="groupTab" onclick="setView('grouped')">按标的</button></div><div style="display:flex;align-items:center;gap:8px"><input class="search" id="search" placeholder="搜索标的、简称或笔记…" oninput="render()"><div class="weeknav" id="weeknav" style="display:none"><button class="btn small" onclick="shiftWeek(-1)">‹</button><span class="weeklabel" id="weeklabel"></span><button class="btn small" onclick="shiftWeek(1)">›</button><button class="btn small" onclick="goThisWeek()">本周</button></div></div></div><div class="panel" id="view"></div></section></main></div><div class="overlay" id="overlay" onclick="if(event.target===this)closeDrawer()"><div class="drawer"><div class="drawerhead"><strong id="drawerTitle">新增记录</strong><button onclick="closeDrawer()">✕</button></div><div class="drawerbody" id="drawerbody"></div><div class="drawerfoot"><button class="btn" id="deleteBtn" onclick="deleteCurrent()" style="display:none;color:#d9534f">删除记录</button><div style="margin-left:auto;display:flex;gap:8px"><button class="btn" onclick="closeDrawer()">取消</button><button class="btn primary" onclick="saveRecord()">保存</button></div></div></div></div><div class="toast" id="toast"></div>
+<body><div class="app"><aside class="sidebar" id="sideNav"><div class="brand"><span class="logo">T</span><span class="brandtext">交易工作台</span></div><div class="navlabel">交易记录</div><button class="nav active" data-module="watch"><span class="ico">◉</span><span>盯盘标的</span></button><button class="nav" data-module="analysis"><span class="ico">▦</span><span>标的追踪笔记</span></button><button class="nav" data-module="instruments"><span class="ico">⌗</span><span>标的维护</span></button><div class="navlabel" style="margin-top:18px">规划中</div><button class="nav" disabled><span class="ico">↗</span><span>交易流水</span></button><button class="nav" disabled><span class="ico">▤</span><span>持仓管理</span></button><button class="nav" disabled><span class="ico">◷</span><span>交易复盘</span></button><div class="sidebarbottom"><span id="sidebarStatus">Supabase 云端同步 · RLS 用户隔离</span><small id="cacheInfo"></small></div></aside><main class="main"><header class="topbar"><button id="menuTrigger" class="phone-only" aria-label="打开菜单" aria-controls="phoneMenu" aria-expanded="false">☰</button><div class="crumb">个人交易管理 / <b id="crumb">盯盘标的</b></div><div class="topactions"><button class="btn small" id="emergencyExport" hidden onclick="exportData()">导出本地数据</button><button class="btn small" id="authBtn" onclick="openAuth()">登录</button><div id="syncArea" class="sync-area" style="display:none"><button class="btn small sync-btn" id="syncBtn" onclick="syncToCloud()">↻ 同步到云端</button><span class="sync-time" id="lastSyncText">最近同步：暂无</span></div><div class="more-wrap" id="moreWrap" style="display:none"><button class="btn small more-btn" type="button" aria-haspopup="true">更多 <span aria-hidden="true">▾</span></button><div class="more-menu"><button type="button" onclick="exportData()">导出数据</button><button type="button" onclick="exportSnapshots()">导出历史备份</button><button type="button" onclick="document.getElementById('importfile').click()">导入数据</button><div class="menu-divider"></div><button type="button" class="danger-item" onclick="confirmSignOut()">退出登录</button></div></div><input id="importfile" type="file" accept="application/json" hidden onchange="importData(event)"></div></header><section class="content"><div class="heading"><div><div class="title" id="pageTitle">盯盘标的</div><div class="subtitle" id="pageSubtitle">跟踪关注标的、盘面判断与预期交易计划</div></div><button class="btn primary" onclick="openNew()">＋ 新建记录</button></div><div class="toolbar"><div class="tabs"><button class="tab active" id="tableTab" onclick="setView('table')">表格</button><button class="tab" id="calendarTab" onclick="setView('calendar')">周历</button><button class="tab" id="groupTab" onclick="setView('grouped')">按标的</button></div><div style="display:flex;align-items:center;gap:8px"><input class="search" id="search" placeholder="搜索标的、简称或笔记…" oninput="render()"><div class="weeknav" id="weeknav" style="display:none"><button class="btn small" onclick="shiftWeek(-1)">‹</button><span class="weeklabel" id="weeklabel"></span><button class="btn small" onclick="shiftWeek(1)">›</button><button class="btn small" onclick="goThisWeek()">本周</button></div></div></div><div class="panel" id="view"></div></section></main></div><div class="overlay" id="overlay" onclick="if(event.target===this)closeDrawer()"><div class="drawer"><div class="drawerhead"><strong id="drawerTitle">新增记录</strong><button onclick="closeDrawer()">✕</button></div><div class="drawerbody" id="drawerbody"></div><div class="drawerfoot"><button class="btn" id="deleteBtn" onclick="deleteCurrent()" style="display:none;color:#d9534f">删除记录</button><div style="margin-left:auto;display:flex;gap:8px"><button class="btn" onclick="closeDrawer()">取消</button><button class="btn primary" onclick="saveRecord()">保存</button></div></div></div></div><div class="toast" id="toast"></div>
 <div class="auth-overlay" id="authOverlay" onclick="if(event.target===this)closeAuth()" aria-hidden="true">
  <form class="auth-dialog" id="authForm" onsubmit="submitAuth(event)">
   <h2 class="auth-title">登录交易工作台</h2><p class="auth-desc">使用 Supabase 账号登录并同步你的云端数据</p>
@@ -345,6 +458,12 @@ select:not([multiple]){
  </div>
  <div class="sort-foot"><button class="btn" id="sortCancel" onclick="closeSortDialog()">取消</button><button class="btn primary" id="sortSave" onclick="saveSortDialog()">保存排序</button></div>
 </dialog>
+<dialog id="phoneMenu" aria-label="主菜单"><button class="menu-close" aria-label="关闭菜单" onclick="this.parentElement.close()">×</button></dialog><dialog id="photoView" aria-label="全屏查看图片">
+<header><span id="photoCaption"></span><button id="photoZoom">原始大小</button><button id="photoDownload">下载</button><button autofocus aria-label="关闭预览" style="font-size:21px" onclick="document.getElementById('photoView').close()">×</button></header>
+<div id="photoStage"><img id="photoFull" alt="笔记图片"></div></dialog>
+<dialog class="sort-dialog" id="watchHistory" aria-labelledby="historyTitle" onclick="if(event.target===this&&event.clientX<this.getBoundingClientRect().left)this.close()">
+<div class="sort-head"><button id="historyBack" class="phone-only" aria-label="返回盯盘列表" onclick="document.getElementById('watchHistory').close()">‹</button><div><strong id="historyTitle"></strong><div id="historyCount"></div></div><button class="btn small" style="margin-left:auto;white-space:nowrap" id="historyAdd">＋ 笔记</button><button class="sort-close" aria-label="关闭全部笔记" onclick="document.getElementById('watchHistory').close()">×</button></div>
+<div class="sort-body" id="historyBody"></div></dialog>
 <dialog class="sort-dialog" id="observeDialog" aria-labelledby="observeTitle" oncancel="if(observeSaving)event.preventDefault()" onclick="if(event.target===this&&event.clientX<this.getBoundingClientRect().left)closeObserveDialog()">
  <div class="sort-head"><strong id="observeTitle">维护观察标的</strong><button type="button" class="sort-close" aria-label="关闭" onclick="closeObserveDialog()">×</button></div>
  <div class="sort-body"><p class="sort-hint">从标的库勾选需要观察的非持仓标的，取消勾选只会移出观察列表，历史笔记仍保留。</p>
@@ -356,24 +475,216 @@ select:not([multiple]){
 <script>
 const SUPABASE_URL='https://stjmfjflrhvuvlzrbifo.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_ALD0l3VJ_cJoTSIq_w6Pew_XUTklwY0';
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const volatileAuth=new Map();
+let sessionTemporary=false,cachePaused=false,lastSync='';
+function readLocal(k){try{return localStorage.getItem(k)}catch{return null}}
+const sessionStore={
+ getItem(k){return volatileAuth.has(k)?volatileAuth.get(k):readLocal(k)},
+ setItem(k,v){try{localStorage.setItem(k,v);volatileAuth.delete(k)}catch{try{localStorage.removeItem(k)}catch{}volatileAuth.set(k,v);sessionTemporary=true;queueMicrotask(cacheHint)}},
+ removeItem(k){volatileAuth.delete(k);try{localStorage.removeItem(k)}catch{volatileAuth.set(k,null)}}
+};
+const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{storage:sessionStore}});
 const KEY='personalTradingJournal_v1', INSTRUMENT_KEY='personalTradingInstruments_v1';
-let records=JSON.parse(localStorage.getItem(KEY)||'[]');
-let instruments=JSON.parse(localStorage.getItem(INSTRUMENT_KEY)||'[]');
+function legacyData(){const records=JSON.parse(readLocal(KEY)||'[]'),instruments=JSON.parse(readLocal(INSTRUMENT_KEY)||'[]');return {records,instruments}}
+let records=[],instruments=[],cacheDB=null,cacheOwner='',queue=new Map(),noteBusy=false,retrySync=false;
+function cacheHint(){
+ document.getElementById('emergencyExport').hidden=!cachePaused||!!currentUser;const info=document.getElementById('cacheInfo');if(!info)return;
+ info.textContent=[cachePaused?'本地缓存已暂停':'',sessionTemporary?'本次登录仅当前页面有效':''].filter(Boolean).join(' · ')
+}
+function openCache(){
+ return new Promise((resolve,reject)=>{
+ const req=indexedDB.open('TradingJournalCache_v3',1);
+ req.onupgradeneeded=()=>req.result.createObjectStore('snapshots');
+ req.onerror=req.onblocked=()=>reject(Error('cache unavailable'));
+ req.onsuccess=()=>resolve(req.result)
+ })
+}
+function readSnapshot(key){return new Promise((resolve,reject)=>{
+ const req=cacheDB.transaction('snapshots').objectStore('snapshots').get(key);
+ req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)
+})}
+async function restoreCache(){
+ try{const db=await Promise.race([openCache(),new Promise((_,reject)=>setTimeout(()=>reject(Error('timeout')),1500))]);cacheDB=db;
+ const d=await readSnapshot('current');if(d){records=d.records;instruments=d.instruments;cacheOwner=d.cacheOwner||'';queue=new Map(await readSnapshot('pending:'+cacheOwner)||[]);return}
+ }catch{cacheDB=null;cachePaused=true}
+ try{const d=legacyData();records=d.records;instruments=d.instruments}catch{cachePaused=true}
+}
+
 let module='watch',viewMode='table',weekOffset=0,editingId=null,files=[],drawerMode='record',editingInstrumentId=null;
 let currentUser=null,cloudReady=false,authBusy=false;
-function saveLocal(){localStorage.setItem(KEY,JSON.stringify(records));localStorage.setItem(INSTRUMENT_KEY,JSON.stringify(instruments))}
+async function saveLocal(previous=null,clearGuest=false){
+ try{
+ if(!cacheDB)throw Error('cache unavailable');
+ await new Promise((resolve,reject)=>{
+ const tx=cacheDB.transaction('snapshots','readwrite'),store=tx.objectStore('snapshots');
+ tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error);
+ if(previous)store.put(previous,'beforeLogin');if(clearGuest)store.delete('pending:');
+ store.put({records,instruments,cacheOwner},'current');store.put([...queue],'pending:'+cacheOwner)
+ });
+ cachePaused=false
+ }catch{cachePaused=true}
+ cacheHint();return !cachePaused
+}
 function setCloudStatus(s){document.getElementById('sidebarStatus').textContent=s}
 function formatSyncTime(value){if(!value)return'暂无';const d=new Date(value);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
-function updateAuthUI(){const loggedIn=!!currentUser;document.getElementById('authBtn').style.display=loggedIn?'none':'';document.getElementById('authBtn').textContent='登录';document.getElementById('syncArea').style.display=loggedIn?'flex':'none';document.getElementById('moreWrap').style.display=loggedIn?'block':'none';document.getElementById('lastSyncText').textContent='最近同步：'+formatSyncTime(localStorage.getItem('personalTradingJournal_lastSyncAt'));}
-function markSynced(){const now=new Date().toISOString();localStorage.setItem('personalTradingJournal_lastSyncAt',now);document.getElementById('lastSyncText').textContent='最近同步：'+formatSyncTime(now)}
-function openAuth(){if(currentUser)return;const overlay=document.getElementById('authOverlay');overlay.style.display='flex';overlay.setAttribute('aria-hidden','false');document.getElementById('authError').textContent='';document.getElementById('authPassword').value='';setTimeout(()=>document.getElementById('authEmail').focus(),0)}
+function updateAuthUI(){cacheHint();syncLabel();const loggedIn=!!currentUser;document.getElementById('authBtn').style.display=loggedIn?'none':'';document.getElementById('authBtn').textContent='登录';document.getElementById('syncArea').style.display=loggedIn?'flex':'none';document.getElementById('moreWrap').style.display=loggedIn?'block':'none';document.getElementById('lastSyncText').textContent='最近同步：'+formatSyncTime(lastSync||readLocal('personalTradingJournal_lastSyncAt'));}
+function markSynced(){const now=new Date().toISOString();lastSync=now;try{localStorage.setItem('personalTradingJournal_lastSyncAt',now)}catch{}document.getElementById('lastSyncText').textContent='最近同步：'+formatSyncTime(now)}
+function openAuth(){if(currentUser||noteBusy||syncBusy)return;const overlay=document.getElementById('authOverlay');overlay.style.display='flex';overlay.setAttribute('aria-hidden','false');document.getElementById('authError').textContent='';document.getElementById('authPassword').value='';setTimeout(()=>document.getElementById('authEmail').focus(),0)}
 function closeAuth(){const overlay=document.getElementById('authOverlay');overlay.style.display='none';overlay.setAttribute('aria-hidden','true');document.getElementById('authForm').reset();document.getElementById('authError').textContent=''}
-async function submitAuth(event){event.preventDefault();if(authBusy)return;const email=document.getElementById('authEmail').value.trim();const password=document.getElementById('authPassword').value;const submit=document.getElementById('authSubmit');const errorBox=document.getElementById('authError');if(!email||!password)return;authBusy=true;submit.disabled=true;submit.textContent='登录中…';errorBox.textContent='';setCloudStatus('正在登录…');try{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;currentUser=data.user;updateAuthUI();closeAuth();await loadCloudData();updateAuthUI();toast('登录成功，云端数据已加载')}catch(e){setCloudStatus('登录失败');errorBox.textContent='登录失败：'+(e.message||'请检查邮箱和密码');}finally{authBusy=false;submit.disabled=false;submit.textContent='登录'}}
+function authDetail(e){
+ if(e?.name==='QuotaExceededError')return '浏览器存储暂不可用';
+ const code=String(e?.code||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,60);
+ const msg=({invalid_credentials:'邮箱或密码不正确，请核对交易工作台账号。',email_not_confirmed:'邮箱尚未验证。',refresh_token_not_found:'旧会话已失效，请重新登录。',refresh_token_already_used:'旧会话已失效，请重新登录。',over_request_rate_limit:'请求过于频繁，请稍后再试。'})[code]||(/Failed to fetch|NetworkError/i.test(e?.message||'')?'网络请求失败，请检查连接。':String(e?.message||'未知错误').slice(0,200));
+ return [e?.status,code,msg].filter(Boolean).join(' · ')
+}
+async function finishLogin(user){
+ const previous={records,instruments};currentUser=user;cloudReady=false;
+ try{await loadCloudData()}
+ catch(e){
+ records=previous.records;instruments=previous.instruments;currentUser=null;cloudReady=false;updateAuthUI();render();
+ throw e
+ }
+ updateAuthUI();
+ if(!currentUser){setCloudStatus('已取消加载，保留本地数据');return false}
+ if(cloudReady)setCloudStatus('云端已连接 · '+user.email);return true
+}
+async function submitAuth(event){
+ event.preventDefault();if(authBusy)return;
+ const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value,submit=document.getElementById('authSubmit'),errorBox=document.getElementById('authError');
+ if(!email||!password)return;
+ authBusy=true;submit.disabled=true;submit.textContent='登录中…';errorBox.textContent='';setCloudStatus('正在登录…');
+ let stage='邮箱密码验证失败';
+ try{
+ const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;
+ stage='身份验证成功，云端数据加载失败';submit.textContent='加载数据中…';
+ const ok=await finishLogin(data.user);closeAuth();if(ok)toast(cloudReady?'登录成功，云端数据已加载':'当前账号未读到数据，已保留本地并暂停自动上传')
+ }catch(e){setCloudStatus(stage);errorBox.textContent=e?.code==='invalid_credentials'?'邮箱或密码不正确，请重试':authDetail(e)}
+ finally{authBusy=false;submit.disabled=false;submit.textContent='登录'}
+}
 async function signIn(email,password){const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;currentUser=data.user;updateAuthUI();await loadCloudData();updateAuthUI()}
 function confirmSignOut(){if(confirm('确定退出云端账号？本地缓存会保留。'))signOut()}
-async function signOut(){await supabaseClient.auth.signOut();currentUser=null;cloudReady=false;updateAuthUI();setCloudStatus('已退出 · 本地缓存保留');render()}
-async function syncToCloud(){if(!currentUser){toast('请先登录云端');return}const btn=document.getElementById('syncBtn');btn.disabled=true;btn.textContent='同步中…';try{migrateInstruments();for(const i of instruments)await persistInstrument(i);for(const r of records)await persistRecord(r);cloudReady=true;markSynced();setCloudStatus('云端已同步 · '+currentUser.email);toast('已同步到云端')}catch(e){toast('同步失败：'+e.message);setCloudStatus('云端同步失败')}finally{btn.disabled=false;btn.textContent='↻ 同步到云端'}}
+async function signOut(){if(syncBusy||noteBusy)return toast('请等待保存完成');await supabaseClient.auth.signOut();currentUser=null;cloudReady=false;updateAuthUI();setCloudStatus('已退出 · 本地缓存保留');render()}
+let baseline=new Map(),owner='',syncBusy=false;
+function syncLabel(done=false){
+ const b=document.getElementById('syncBtn'),n=queue.size;
+ b.disabled=syncBusy||noteBusy;b.classList.toggle('pending',!!n);
+ b.textContent=syncBusy?'同步中…':(retrySync?'↻ 重新同步':done?'✓ 已同步':'↻ 同步到云端')+(n?'（'+n+'）':'');
+ b.title='待同步笔记 '+n+' 条，其中删除 '+[...queue.values()].filter(x=>x.op==='delete').length+' 条'
+}
+async function stageNote(r,remove=false){
+ if(syncBusy||noteBusy||authBusy)return toast('正在处理数据，请稍后保存');
+ noteBusy=true;syncLabel();
+ const old=records,prior=queue;const t=noteTable(r),k=rowKey(t,r.id),item=queue.get(k),prev=baseline.get(k);
+ const existed=records.some(x=>x.id===r.id&&x.module===r.module);
+ const op=item?.op||(prev||existed?'update':'insert');
+ const version=item?.version||prev?.raw?.updated_at||(existed?records.find(x=>x.id===r.id)?.updated:null);
+ queue=new Map(queue);
+ if(remove&&op==='insert')queue.delete(k);
+ else queue.set(k,{op:remove?'delete':op,version,r:structuredClone(r)});
+ records=records.filter(x=>rowKey(noteTable(x),x.id)!==k);if(!remove)records.push(r);
+ const ok=await saveLocal();
+ if(!ok){records=old;queue=prior;toast('本地保存失败，请保留当前内容并检查浏览器空间')}
+ else{retrySync=false;closeDrawer();render();if(!currentUser)toast('已保存在本地，登录后可同步')}
+ noteBusy=false;syncLabel()
+}
+function mergeDrafts(list,items){
+ const map=new Map(list.map(r=>[rowKey(noteTable(r),r.id),r]));
+ for(const [k,d] of items){if(d.op==='delete')map.delete(k);else{
+ const i=instruments.find(i=>i.id===d.r.instrumentId);map.set(k,{...d.r,ticker:i?.name||d.r.ticker,tickerCode:i?.code||''})
+ }}return [...map.values()]
+}
+async function pushNote(d,uid){
+ checkOwner(uid);
+ const t=noteTable(d.r),row=noteRow(d.r,uid),k=rowKey(t,row.id);
+ if(d.op==='insert'){await safeWrite(t,row,true);return}
+ if(!d.version)throw Error('缺少原始版本，请核对云端记录');
+ if(d.op!=='delete')validateRow(t,row);
+ const {id,user_id,created_at,...patch}=row;
+ const q=d.op==='delete'?supabaseClient.from(t).delete():supabaseClient.from(t).update(patch);
+ const {data,error}=await q.eq('id',id).eq('user_id',uid).eq('updated_at',d.version).select('*');
+ if(error)throw error;checkOwner(uid);
+ if(data?.length!==1)throw Error('云端记录已变化，未覆盖，请导出本地备份核对');
+ if(d.op==='delete')baseline.delete(k);else remember(t,data[0],row)
+}
+async function syncToCloud(){
+ if(syncBusy||noteBusy||!currentUser)return;
+ const uid=currentUser.id;syncBusy=true;retrySync=false;syncLabel();
+ let ok=0,failed='';
+ try{
+ checkOwner(uid);
+ if(!cloudReady){
+ if(queue.size&&[...queue.values()].some(d=>d.op!=='insert'))throw Error('云端暂未读到原记录，已保留本地修改');
+ await syncNewData();
+ for(const [k,d] of queue)if(d.op==='insert'&&baseline.has(k))queue.delete(k);
+ await saveLocal();return
+ }
+ if(queue.size&&instruments.some(i=>!baseline.has(rowKey('instruments',i.id))&&[...queue.values()].some(d=>d.r.instrumentId===i.id))){if(!confirm('待同步笔记关联了本地新增标的，是否一并新增这些标的？'))return;for(const i of instruments)if(!baseline.has(rowKey('instruments',i.id))&&[...queue.values()].some(d=>d.r.instrumentId===i.id))await safeWrite('instruments',instrumentRow(i,uid),true)}
+ if(!queue.size){if(instruments.some(i=>!baseline.has(rowKey('instruments',i.id))))await syncNewData();else toast('暂无待同步笔记');return}
+ for(const [k,d] of [...queue]){
+ try{
+ if(d.op!=='delete'&&!baseline.has(rowKey('instruments',d.r.instrumentId)))throw Error('关联标的尚未同步，请先核对标的维护');
+ await pushNote(d,uid);queue.delete(k);ok++;
+ if(!await saveLocal()){failed='云端已写入，本地状态保存失败，请勿重复提交';break}
+ }catch(e){failed=e.message;if(currentUser?.id!==uid)break}
+ }
+ if(ok)markSynced();retrySync=!!failed;
+ toast(failed?'已同步 '+ok+' 条，剩余 '+queue.size+' 条。'+failed:'已同步 '+ok+' 条笔记')
+ }catch(e){retrySync=true;toast(e.message)}
+ finally{syncBusy=false;syncLabel(ok>0&&!retrySync);if(ok&&!retrySync)setTimeout(()=>syncLabel(),2000)}
+}
+
+function rowKey(t,id){return t+':'+id}
+function noteTable(r){return r.module==='watch'?'trading_notes':'tracking_notes'}
+function noteRow(r,uid){return {id:r.id,user_id:uid,instrument_id:r.instrumentId,note_date:r.date,content:r.content,status:r.status||null,attachments:r.attachments||[],created_at:r.created,updated_at:r.updated}}
+function remember(t,raw,row){baseline.set(rowKey(t,row.id),{raw:structuredClone(raw),row:structuredClone(row)})}
+function checkOwner(uid){if(!uid||uid!==currentUser?.id||uid!==owner)throw Error('账号已变化，请重新登录')}
+function validateRow(t,row){
+ if(!row.id||!(t==='instruments'?String(row.name||'').trim():String(row.content||'').trim()&&row.instrument_id&&row.note_date))throw Error('已拦截空白或不完整的记录')
+}
+async function safeWrite(t,row,insertOnly=false){
+ checkOwner(row.user_id);validateRow(t,row);
+ const prev=baseline.get(rowKey(t,row.id));
+ if(!insertOnly&&!cloudReady)throw Error('本地数据处于保护模式，请先核对账号并手动同步');
+ let query;
+ if(!prev||insertOnly){
+  query=supabaseClient.from(t).insert(row)
+ }else{
+  const patch=Object.fromEntries(Object.entries(row).filter(([k,v])=>!['id','user_id','created_at'].includes(k)&&JSON.stringify(v)!==JSON.stringify(prev.row[k])));
+  if(!Object.keys(patch).length)return;
+  if(t!=='instruments'&&!prev.raw.updated_at)throw Error('缺少云端版本信息，已停止覆盖');
+  query=supabaseClient.from(t).update(patch).eq('id',row.id).eq('user_id',row.user_id);
+  if(prev.raw.updated_at)query=query.eq('updated_at',prev.raw.updated_at);
+  if(t==='instruments')for(const k of Object.keys(patch)){
+   const v=prev.raw[k];
+   if(v===undefined)throw Error('云端缺少字段 '+k);
+   query=v===null?query.is(k,null):query.eq(k,Array.isArray(v)?'{'+v.map(x=>JSON.stringify(x)).join(',')+'}':v)
+  }
+ }
+ const {data,error}=await query.select('*');
+ if(error)throw error;checkOwner(row.user_id);
+ if(data?.length!==1)throw Error('云端记录已变化或无权限，已停止覆盖，请先导出本地数据');
+ remember(t,data[0],row)
+}
+async function syncNewData(){
+ if(!currentUser)return;
+ const uid=currentUser.id,btn=document.getElementById('syncBtn');syncBusy=true;btn.disabled=true;
+ try{
+ checkOwner(uid);
+ if(!instruments.length)return toast('本地标的为空，已停止同步');
+ const rows=[...instruments.map(i=>['instruments',instrumentRow(i,uid)]),...records.map(r=>[noteTable(r),noteRow(r,uid)])];
+ const pending=[],conflicts=[];
+ for(const [t,row] of rows){
+  const prior=baseline.get(rowKey(t,row.id));
+  if(prior){if(JSON.stringify(prior.row)!==JSON.stringify(row))conflicts.push(row);continue}
+  validateRow(t,row);pending.push([t,row])
+ }
+ if(!pending.length)return toast(conflicts.length?'有差异的同 ID 数据已跳过，请先导出本地备份':'没有需要新增的记录，云端未修改');
+ if(!confirm('向 '+currentUser.email+' 仅新增 '+pending.length+' 条标的或笔记？不会覆盖已有记录。请确认本地数据属于此账号。'))return;
+ for(const [t,row] of pending)await safeWrite(t,row,true);
+ if(!conflicts.length){cloudReady=true;markSynced();setCloudStatus('云端已连接 · '+currentUser.email)}
+ toast('已新增 '+pending.length+' 条，跳过差异 '+conflicts.length+' 条')
+ }catch(e){toast('同步已停止，已写入的新增项保留：'+e.message)}finally{syncBusy=false;btn.disabled=false}
+}
 async function loadCloudData(){
  const uid=currentUser.id;
  const [ir,tr,ar]=await Promise.all([
@@ -381,38 +692,40 @@ async function loadCloudData(){
   supabaseClient.from('trading_notes').select('*').eq('user_id',uid),
   supabaseClient.from('tracking_notes').select('*').eq('user_id',uid)
  ]);
- for(const x of [ir,tr,ar])if(x.error)throw x.error;
+ for(const [name,x] of [['标的维护',ir],['盯盘笔记',tr],['追踪笔记',ar]])if(x.error)throw {code:x.error.code,status:x.status,message:name+' · '+x.error.message};
  const cloudInstruments=(ir.data||[]).map(x=>({id:x.id,name:x.name,code:x.code||'',abbreviation:x.abbreviation||'',...(Object.hasOwn(x,'industries')?{industries:industriesOf(x.industries)}:{}),category:x.category||'未分类',is_holding:x.is_holding===true,...(typeof x.is_observing==='boolean'?{is_observing:x.is_observing}:{}),sort_order:normalizeSortOrder(x.sort_order)}));
  const instMap=new Map(cloudInstruments.map(x=>[x.id,x]));
  const cloudRecords=[];
  (tr.data||[]).forEach(x=>{let i=instMap.get(x.instrument_id);if(i)cloudRecords.push({id:x.id,module:'watch',instrumentId:i.id,ticker:i.name,tickerCode:i.code,date:x.note_date,content:x.content,status:x.status||'',attachments:x.attachments||[],created:x.created_at,updated:x.updated_at})});
  (ar.data||[]).forEach(x=>{let i=instMap.get(x.instrument_id);if(i)cloudRecords.push({id:x.id,module:'analysis',instrumentId:i.id,ticker:i.name,tickerCode:i.code,date:x.note_date,content:x.content,status:'',attachments:x.attachments||[],created:x.created_at,updated:x.updated_at})});
- if(!cloudInstruments.length&&!cloudRecords.length&&(instruments.length||records.length)){
-   if(confirm('云端目前没有数据。是否将此浏览器的现有标的与记录首次迁移到云端？请确认本地数据无误。')){await migrateLocalToCloud();return}
-   await supabaseClient.auth.signOut();currentUser=null;updateAuthUI();setCloudStatus('已取消迁移 · 本地数据保留');return;
+ if(currentUser?.id!==uid)throw Error('登录状态已变化');
+ if(cloudRecords.length!==tr.data.length+ar.data.length)throw Error('云端记录关联不完整，本地数据已保留');
+ const priorOwner=cacheOwner;
+ let pending=cacheOwner===uid?queue:new Map(cacheDB?await readSnapshot('pending:'+uid)||[]:[]);
+ let movedGuest=false;if(!priorOwner&&queue.size&&confirm('本机有 '+queue.size+' 条未登录时的笔记变更，是否归入 '+currentUser.email+' 的待同步列表？不会立即上传。')){
+ movedGuest=true;for(const [k,d] of queue)if(!pending.has(k))pending.set(k,d);
  }
- if((instruments.length||records.length)&&(cloudInstruments.length||cloudRecords.length)){
-   const backupKey='personalTradingJournal_preCloudBackup_'+new Date().toISOString().slice(0,10);
-   localStorage.setItem(backupKey,JSON.stringify({records,instruments}));
-   if(!confirm('检测到本地和云端均有数据。已自动备份本地数据到浏览器（'+backupKey+'）。点击“确定”将以云端数据加载；点击“取消”将保留本地数据并退出云端登录。')){
-     await supabaseClient.auth.signOut();currentUser=null;document.getElementById('authBtn').textContent='登录云端';setCloudStatus('已取消加载云端 · 本地数据保留');return;
-   }
+ if(!priorOwner&&queue.size&&!movedGuest&&!cloudInstruments.length)throw Error('已保留本地笔记，未迁移到空账号');
+ if(!cloudInstruments.length&&priorOwner&&priorOwner!==uid&&(records.length||instruments.length))throw Error('当前账号没有数据，已保护原账号本地记录');
+ owner=uid;cacheOwner=uid;queue=pending;retrySync=false;baseline.clear();
+ cloudInstruments.forEach((i,n)=>remember('instruments',ir.data[n],instrumentRow(i,uid)));
+ const rawNotes=[...tr.data,...ar.data];cloudRecords.forEach((r,n)=>remember(noteTable(r),rawNotes[n],noteRow(r,uid)));
+ if(!cloudInstruments.length&&(instruments.length||records.length)){
+  cloudReady=false;records=mergeDrafts(records,queue);await saveLocal(null,movedGuest);render();setCloudStatus('当前账号未读到数据 · 已保留本地，自动上传暂停');return
  }
- instruments=cloudInstruments;records=cloudRecords;saveLocal();cloudReady=true;markSynced();render();
+ const previous=(instruments.length||records.length)&&JSON.stringify({records,instruments})!==JSON.stringify({records:cloudRecords,instruments:cloudInstruments})?{records,instruments}:null;
+ const required=new Set([...queue.values()].map(d=>d.r.instrumentId));if(movedGuest||priorOwner===uid)for(const i of instruments)if(required.has(i.id)&&!instMap.has(i.id)&&!cloudInstruments.some(x=>x.name===i.name))cloudInstruments.push(i);
+ instruments=cloudInstruments;records=mergeDrafts(cloudRecords,queue);cloudReady=true;render();
+ void saveLocal(previous,movedGuest);
 }
-async function migrateLocalToCloud(){
- const uid=currentUser.id;migrateInstruments();
- for(const i of instruments)if(typeof i.is_observing!=='boolean')i.is_observing=legacyObservation(i);
- if(instruments.length)await upsertInstrumentRows(instruments,uid)
- for(const r of records){const table=r.module==='watch'?'trading_notes':'tracking_notes';const row={id:r.id,user_id:uid,instrument_id:r.instrumentId,note_date:r.date,content:r.content,status:r.status||null,attachments:r.attachments||[],created_at:r.created,updated_at:r.updated};const {error}=await supabaseClient.from(table).upsert(row);if(error)throw error}
- cloudReady=true;saveLocal();markSynced();setCloudStatus('云端已连接 · '+currentUser.email);toast('本地数据迁移完成');render()
-}
+
 function instrumentRow(i,uid){return {id:i.id,user_id:uid,name:i.name,...(Object.hasOwn(i,'industries')?{industries:industriesOf(i.industries)}:{}),code:i.code||'',...(Object.hasOwn(i,'abbreviation')?{abbreviation:i.abbreviation||''}:{}),category:i.category||'未分类',is_holding:i.is_holding===true,...(typeof i.is_observing==='boolean'?{is_observing:i.is_observing}:{}),sort_order:normalizeSortOrder(i.sort_order)}}
-async function upsertInstrumentRows(items,uid){const groups=new Map();for(const i of items){const row=instrumentRow(i,uid),key=Object.keys(row).join(',');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(row)}for(const rows of groups.values()){if(rows.length){const {error}=await supabaseClient.from('instruments').upsert(rows);if(error){if(/is_observing/i.test(error.message||''))throw Error('请先在 Supabase 添加 is_observing 观察字段');if(/industries/i.test(error.message||''))throw Error('请先在 Supabase 添加 industries 行业字段');throw error}}}}
+async function upsertInstrumentRows(items,uid){for(const i of items)await safeWrite('instruments',instrumentRow(i,uid))}
 async function persistInstrument(i){if(!currentUser)return;await upsertInstrumentRows([i],currentUser.id)}
-async function persistRecord(r){if(!currentUser)return;const table=r.module==='watch'?'trading_notes':'tracking_notes';const row={id:r.id,user_id:currentUser.id,instrument_id:r.instrumentId,note_date:r.date,content:r.content,status:r.status||null,attachments:r.attachments||[],created_at:r.created,updated_at:r.updated};const {error}=await supabaseClient.from(table).upsert(row);if(error)throw error}
-async function removeCloudRecord(r){if(!currentUser)return;const table=r.module==='watch'?'trading_notes':'tracking_notes';const {error}=await supabaseClient.from(table).delete().eq('id',r.id).eq('user_id',currentUser.id);if(error)throw error}
-async function removeCloudInstrument(id){if(!currentUser)return;const {error}=await supabaseClient.from('instruments').delete().eq('id',id).eq('user_id',currentUser.id);if(error)throw error}
+
+function requireDelete(t,id){checkOwner(currentUser.id);if(!cloudReady||!baseline.has(rowKey(t,id)))throw Error('未确认云端记录，已阻止删除')}
+async function removeCloudRecord(r){if(!currentUser)return;const table=r.module==='watch'?'trading_notes':'tracking_notes';requireDelete(table,r.id);const {error}=await supabaseClient.from(table).delete().eq('id',r.id).eq('user_id',currentUser.id);if(error)throw error}
+async function removeCloudInstrument(id){if(!currentUser)return;requireDelete('instruments',id);const {error}=await supabaseClient.from('instruments').delete().eq('id',id).eq('user_id',currentUser.id);if(error)throw error}
 function current(){return records.filter(r=>r.module===module)}
 function setModule(m){module=m;viewMode=m==='analysis'?'calendar':'table';weekOffset=0;document.querySelectorAll('.nav[data-module]').forEach(n=>n.classList.toggle('active',n.dataset.module===m));let title=m==='watch'?'盯盘标的':m==='analysis'?'标的追踪笔记':'标的维护';document.getElementById('crumb').textContent=title;document.getElementById('pageTitle').textContent=title;document.getElementById('pageSubtitle').textContent=m==='watch'?'跟踪关注标的、盘面判断与预期交易计划':m==='analysis'?'按交易日沉淀走势分析、关键价位与操作思路':'统一维护标的名称、代码与简称，供所有记录模块引用';document.getElementById('tableTab').style.display=m==='analysis'||m==='instruments'?'none':'';document.getElementById('calendarTab').style.display=m==='instruments'?'none':'';document.getElementById('groupTab').style.display=m==='watch'?'':'none';document.querySelector('.heading>.btn.primary').style.display=m==='instruments'?'none':'';document.querySelector('.toolbar').style.display=m==='instruments'?'none':'flex';render()}
 document.querySelectorAll('.nav[data-module]').forEach(n=>n.onclick=()=>setModule(n.dataset.module));
@@ -430,7 +743,7 @@ function industryCell(x){return `<label class="industry-edit" title="点击编�
 function instrumentMatches(x,q){q=String(q||'').trim().toLowerCase();return !q||[x?.name,x?.code,x?.abbreviation,...industriesOf(x?.industries)].some(v=>String(v||'').toLowerCase().includes(q))}
 function recordMatches(r,q){const i=instruments.find(x=>x.id===r.instrumentId)||instruments.find(x=>x.name===r.ticker);return instrumentMatches(i,q)||instrumentMatches({name:r.ticker,code:r.tickerCode},q)||String(r.content||'').toLowerCase().includes(q)}
 function render(){if(module==='instruments'){renderInstruments();return}let q=document.getElementById('search').value.toLowerCase().trim();if(module==='analysis')viewMode='calendar';document.getElementById('search').style.display=module==='watch'&&viewMode==='table'?'none':'';document.getElementById('tableTab').classList.toggle('active',viewMode==='table');document.getElementById('calendarTab').classList.toggle('active',viewMode==='calendar');document.getElementById('groupTab').classList.toggle('active',viewMode==='grouped');document.getElementById('groupTab').style.display=module==='watch'?'':'none';document.getElementById('weeknav').style.display=viewMode==='calendar'?'flex':'none';let rs=current().filter(r=>recordMatches(r,q));if(viewMode==='table')renderTable(current());else if(viewMode==='grouped'&&module==='watch')renderGrouped(rs);else renderCalendar(rs)}
-const watchFilters={status:'',category:''};
+let filtersOpen=false;const watchFilters={status:'',category:''};
 let watchSection='held',observeDraft=new Set(),observeSaving=false;
 function legacyObservation(i){return i.is_holding!==true&&records.some(r=>r.module==='watch'&&(r.instrumentId===i.id||(!r.instrumentId&&r.ticker===i.name)))}
 function isObserved(i){return typeof i.is_observing==='boolean'?i.is_observing:legacyObservation(i)}
@@ -455,7 +768,7 @@ function toggleObserveDraft(el){if(observeSaving)return;if(el.checked)observeDra
 async function storeObservationChanges(changes){
  const before=changes.map(([i])=>[i,i.is_observing,Object.hasOwn(i,'is_observing')]);
  for(const [i,value] of changes)i.is_observing=value;
- try{saveLocal()}catch(e){for(const [i,value,had] of before){if(had)i.is_observing=value;else delete i.is_observing}throw e}
+ try{await saveLocal()}catch(e){for(const [i,value,had] of before){if(had)i.is_observing=value;else delete i.is_observing}throw e}
  if(currentUser)try{await upsertInstrumentRows(changes.map(([i])=>i),currentUser.id)}catch(e){setCloudStatus('云端同步失败');toast('观察名单已保存到本地，云端同步失败：'+e.message);return false}
  toast(currentUser?'观察名单已保存并同步云端':'观察名单已保存');return true
 }
@@ -472,7 +785,7 @@ async function removeFromObservation(id){
  if(observeSaving)return;const i=instruments.find(x=>x.id===id);if(!i||!isObserved(i)||i.is_holding===true)return;
  observeSaving=true;try{await storeObservationChanges([[i,false]]);render()}catch(e){toast('保存失败：'+e.message)}finally{observeSaving=false}
 }
-function openNewForInstrument(id){openNew();document.getElementById('fTicker').value=id}
+function openNewForInstrument(id){openNew();document.getElementById('fTicker').selectId(id)}
 function watchSectionsBar(){
  const held=instruments.filter(i=>watchMembership(i,'held')).length,observed=instruments.filter(i=>watchMembership(i,'observe')).length;
  return `<div class="watch-sections"><div class="watch-section-tabs" role="group" aria-label="盯盘标的分组"><button type="button" aria-pressed="${watchSection==='held'}" onclick="selectWatchSection('held')">持仓<small>${held}</small></button><button type="button" aria-pressed="${watchSection==='observe'}" onclick="selectWatchSection('observe')">观察<small>${observed}</small></button></div><div class="watch-section-tools">${watchSection==='held'?'<small>自动同步标的维护中的持仓状态</small>':'<button class="btn small primary" onclick="openObserveDialog()">＋ 选择观察标的</button>'}</div></div>`
@@ -481,10 +794,46 @@ function watchMeta(r){const i=instruments.find(x=>x.id===r.instrumentId)||instru
 function changeWatchFilter(el){watchFilters[el.dataset.group]=el.value;render();document.querySelector('.content').scrollTop=0}
 function resetWatchFilters(){document.getElementById('search').value='';Object.keys(watchFilters).forEach(k=>watchFilters[k]='');render();document.querySelector('.content').scrollTop=0}
 function searchWatchTable(el){const pos=el.selectionStart;document.getElementById('search').value=el.value;render();const next=document.getElementById('watchSearch');next.focus();next.setSelectionRange(pos,pos)}
-function watchFilterBar(cats,total,shown){const states=[...new Set(['观察','做交易','已完成','已归档','暂无笔记',...current().map(r=>watchMeta(r).status)])];return `<div class="watch-filterbar"><span class="muted">共 ${total} 个标的 · 当前 ${shown} 个</span><div class="watch-filter-controls"><input class="search" id="watchSearch" aria-label="搜索盯盘标的" placeholder="搜索名称、代码、简称…" value="${esc(document.getElementById('search').value)}" oninput="if(!event.isComposing)searchWatchTable(this)" oncompositionend="searchWatchTable(this)">${[['category','标的分类',cats],['status','状态',states]].map(([key,label,opts])=>`<label>${label}<select class="search" aria-label="${label}筛选" data-group="${key}" onchange="changeWatchFilter(this)"><option value="">全部</option>${opts.map(v=>`<option value="${esc(v)}" ${watchFilters[key]===v?'selected':''}>${esc(v)}</option>`).join('')}</select></label>`).join('')}<button class="reset-filters" type="button" onclick="resetWatchFilters()">重置</button></div></div>`}
+function watchFilterBar(cats,total,shown){const states=[...new Set(['观察','做交易','已完成','已归档','暂无笔记',...current().map(r=>watchMeta(r).status)])];return `<div class="watch-filterbar"><span class="muted">共 ${total} 个标的 · 当前 ${shown} 个</span><div class="watch-filter-controls ${filtersOpen?'expanded':''}"><input class="search" id="watchSearch" aria-label="搜索盯盘标的" placeholder="搜索名称、代码、简称…" value="${esc(document.getElementById('search').value)}" oninput="if(!event.isComposing)searchWatchTable(this)" oncompositionend="searchWatchTable(this)"><button class="btn small phone-only" aria-expanded="${filtersOpen}" onclick="filtersOpen=!filtersOpen;this.parentElement.classList.toggle('expanded',filtersOpen);this.setAttribute('aria-expanded',filtersOpen)">筛选${Object.values(watchFilters).some(Boolean)?' •':''} ▾</button>${[['category','标的分类',cats],['status','状态',states]].map(([key,label,opts])=>`<label>${label}<select class="search" aria-label="${label}筛选" data-group="${key}" onchange="changeWatchFilter(this)"><option value="">全部</option>${opts.map(v=>`<option value="${esc(v)}" ${watchFilters[key]===v?'selected':''}>${esc(v)}</option>`).join('')}</select></label>`).join('')}<button class="reset-filters" type="button" onclick="resetWatchFilters()">重置</button></div></div>`}
 function categoryNavigation(prefix,groups,counts){return `<nav class="category-nav" aria-label="分类导航"><strong>分类导航</strong>${groups.map((c,i)=>`<button type="button" data-target="${prefix}-group-${i}" ${i===0?'aria-current="location"':''} onclick="jumpCategoryGroup(this)"><span>${esc(c)}</span><small>${counts[c]||0}</small></button>`).join('')||'<small class="muted">暂无分类</small>'}</nav>`}
 function countCategories(arr,getCategory){const counts=Object.create(null);for(const item of arr){const c=getCategory(item);counts[c]=(counts[c]||0)+1}return counts}
 function jumpCategoryGroup(button){const target=document.getElementById(button.dataset.target),scroller=document.querySelector('.content');if(!target||!scroller)return;button.parentElement.querySelectorAll('button').forEach(b=>b.removeAttribute('aria-current'));button.setAttribute('aria-current','location');const top=target.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop-12;scroller.scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+function historyFor(i){
+ return records.filter(r=>r.module==='watch'&&(r.instrumentId?r.instrumentId===i.id:r.ticker===i.name))
+ .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||(Date.parse(b.created)||0)-(Date.parse(a.created)||0))
+}
+function historyAttachment(a,n,j){
+ const name=esc(a.name||'附件');
+ const photo=/^data:image\/(png|jpeg|gif|webp|bmp|avif|svg\+xml)(;[^,]*)?;base64,/i.test(a.data||'');
+ return photo?`<button class="history-photo" data-note="${n}" data-file="${j}" data-photo title="全屏查看" aria-label="全屏查看 ${name}"><img loading="lazy" alt="${name}"></button>`:`<button class="history-file" data-note="${n}" data-file="${j}" title="下载附件">↓ ${name}</button>`
+}
+function previewHistoryPhoto(items,index){
+ const get=id=>document.getElementById(id),dlg=get('photoView'),stage=get('photoStage'),image=get('photoFull'),zoom=get('photoZoom'),file=items[index];
+ get('photoCaption').textContent=file.name||'笔记图片';
+ stage.classList.remove('zoom');zoom.textContent='原始大小';image.src=file.data;
+ zoom.onclick=image.onclick=()=>{const large=stage.classList.toggle('zoom');zoom.textContent=large?'适应屏幕':'原始大小';stage.scrollTop=stage.scrollLeft=0};
+ stage.onclick=e=>{if(e.target===stage)dlg.close()};
+ get('photoDownload').onclick=()=>downloadAttachment(index,items);
+ dlg.onclose=()=>{image.removeAttribute('src');get('photoDownload').onclick=null};
+ dlg.showModal();stage.scrollTop=stage.scrollLeft=0
+}
+function openWatchHistory(id){
+ const i=instruments.find(x=>x.id===id);if(!i)return;
+ const notes=historyFor(i),dialog=document.getElementById('watchHistory'),body=document.getElementById('historyBody');
+ document.getElementById('historyTitle').textContent=i.name+(i.code?' · '+i.code:'');
+ document.getElementById('historyCount').textContent='全部盯盘笔记 · '+notes.length+' 条';
+ document.getElementById('historyAdd').onclick=()=>{dialog.close();openNewForInstrument(id)};
+ body.innerHTML=notes.map((r,n)=>{
+ const status=r.status==='关注中'?'观察':r.status;
+ return `<article class="history-note"><header><strong>${esc(r.date||'未注明日期')}</strong>${status?`<span class="watch-tag ${status==='做交易'?'tag-trade':status==='观察'?'tag-observe':'tag-neutral'}">${esc(status)}</span>`:''}${queue.has(rowKey('trading_notes',r.id))?'<small class="muted">待同步</small>':''}<button data-edit="${n}">编辑</button></header><div class="history-copy">${esc(r.content)}</div>${(r.attachments||[]).map((a,j)=>historyAttachment(a,n,j)).join('')}</article>`
+ }).join('')||'<div class="sort-empty">暂无盯盘笔记</div>';
+ body.querySelectorAll('[data-file] img').forEach(img=>{const d=img.parentElement.dataset;img.src=notes[d.note].attachments[d.file].data});
+ body.onclick=e=>{const btn=e.target.closest('button');if(!btn)return;const d=btn.dataset;
+ if(d.edit!==undefined){dialog.close();openEdit(notes[d.edit].id)}
+ else if(d.photo!==undefined)previewHistoryPhoto(notes[d.note].attachments,d.file);else if(d.file!==undefined)downloadAttachment(d.file,notes[d.note].attachments)};
+ dialog.showModal();body.scrollTop=0;
+ if(phoneSize.matches&&history.state?.watchDetail!==id){try{history.pushState({watchDetail:id},'')}catch{}}
+}
 function watchTableRows(rs){
  const latest=new Map(),counts=new Map(),byId=new Map(instruments.map(i=>[i.id,i])),byName=new Map(instruments.map(i=>[i.name,i]));
  for(const r of rs){
@@ -498,6 +847,51 @@ function watchTableRows(rs){
  return {...(r||{id:null,content:'',date:'',status:'',attachments:[]}),instrumentId:i.id,ticker:i.name,tickerCode:i.code,noteCount:counts.get(i.id)||0}
  })
 }
+function marketRail(groups,counts){
+ if(groups.length<2)return '';
+ const names=new Map([['A股','A'],['港股','港'],['美股','美'],['其他海外市场','海'],['大宗商品','商'],['加密货币','币'],['外汇','汇'],['债券','债'],['其他','其'],['未分类','未']]);
+ return `<nav id="marketRail" aria-label="快速定位市场" style="--markets:${groups.length}">${groups.map((name,i)=>`<button type="button" aria-label="${esc(name)}，${counts[name]} 个标的" data-label="${esc(name)} · ${counts[name]}" aria-controls="watch-group-${i}" ${i===0?'aria-current="location"':''}><span>${esc(names.get(name)||Array.from(name)[0])}</span></button>`).join('')}<output hidden></output></nav>`
+}
+let railFrame=0;
+function trackMarket(){
+ if(railFrame)return;
+ railFrame=requestAnimationFrame(()=>{
+ railFrame=0;const rail=document.getElementById('marketRail');
+ if(!rail||!phoneSize.matches||rail.pointerId!=null)return;
+ const top=document.querySelector('.content').getBoundingClientRect().top+4;
+ let active=0;
+ rail.querySelectorAll('button').forEach((b,i)=>{if(document.getElementById(b.getAttribute('aria-controls')).getBoundingClientRect().top<=top)active=i});
+ highlightMarket(rail,active)
+ })
+}
+function highlightMarket(rail,n){
+ rail.querySelectorAll('button').forEach((b,i)=>{if(i===n)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current')})
+}
+function bindMarketRail(){
+ const rail=document.getElementById('marketRail');if(!rail)return;
+ const buttons=Array.from(rail.querySelectorAll('button')),tip=rail.querySelector('output'),content=document.querySelector('.content'),table=document.querySelector('.watch-table');
+ let timer,last=-1;
+ function jump(n){
+ const b=buttons[n],target=document.getElementById(b.getAttribute('aria-controls'));
+ const y=target.getBoundingClientRect().top-content.getBoundingClientRect().top+content.scrollTop;
+ const tail=table.getBoundingClientRect().bottom-target.getBoundingClientRect().top;
+ table.style.setProperty('--rail-space',Math.max(0,content.clientHeight-tail-16)+'px');
+ content.scrollTop=y;highlightMarket(rail,n);
+ tip.textContent=b.dataset.label;tip.style.top=(b.offsetTop+b.offsetHeight/2)+'px';tip.hidden=false;
+ clearTimeout(timer);timer=setTimeout(()=>tip.hidden=true,850)
+ }
+ function move(e){
+ if(rail.pointerId!==e.pointerId)return;
+ const first=buttons[0].getBoundingClientRect();
+ const n=Math.max(0,Math.min(buttons.length-1,Math.floor((e.clientY-first.top)/first.height)));
+ if(n!==last){last=n;jump(n)}
+ }
+ rail.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;rail.pointerId=e.pointerId;rail.setPointerCapture(e.pointerId);last=-1;move(e)};
+ rail.onpointermove=move;
+ rail.onlostpointercapture=()=>{rail.pointerId=null;trackMarket()};
+ rail.onclick=e=>{const b=e.target.closest('button');if(b&&e.detail===0)jump(buttons.indexOf(b))};
+ trackMarket()
+}
 function renderTable(rs){
  const base=watchTableRows(rs),q=document.getElementById('search').value.toLowerCase().trim(),cats=instrumentSortCategories();
  const arr=base.filter(r=>{const m=watchMeta(r);return recordMatches(r,q)&&Object.keys(watchFilters).every(k=>!watchFilters[k]||watchFilters[k]===m[k])});
@@ -507,21 +901,61 @@ function renderTable(rs){
  for(const r of arr){
  const meta=watchMeta(r),category=meta.category;
  if(category!==lastCategory){html+=`<tr class="category-group" id="watch-group-${groups.indexOf(category)}"><td colspan="4">${esc(category)} <small>${counts[category]} 个标的</small></td></tr>`;lastCategory=category}
- html+=`<tr><td><div class="watch-name"><span class="ticker">${esc(r.ticker)}</span><small class="muted watch-count">${r.noteCount} 条记录</small></div><div class="watch-tags"><span class="watch-tag tag-category">${esc(category)}</span>${watchSection==='held'?'<span class="watch-tag tag-held">持仓</span>':''}<span class="watch-tag ${meta.status==='做交易'?'tag-trade':meta.status==='观察'?'tag-observe':'tag-neutral'}">${esc(meta.status)}</span></div></td><td>${r.id?`<div class="noteclip">${esc(r.content)}</div>${r.attachments?.length?`<small class="muted watch-attachment">📎 ${r.attachments.length} 个附件</small>`:''}`:'<span class="muted">暂无笔记</span>'}</td><td class="muted">${esc(r.date||'—')}</td><td><div class="watch-row-actions">${r.id?`<button class="btn small" onclick="openEdit('${r.id}')">查看</button>`:''}<button class="btn small" onclick="openNewForInstrument('${r.instrumentId}')">＋笔记</button>${watchSection==='observe'?`<button class="watch-remove" title="移出观察，不删除笔记" onclick="removeFromObservation('${r.instrumentId}')">移出</button>`:''}</div></td></tr>`
+ html+=`<tr class="watch-history-row" tabindex="0" aria-haspopup="dialog" aria-label="查看${esc(r.ticker)}的全部盯盘笔记" data-id="${esc(r.instrumentId)}" onclick="if(!event.target.closest('button,a,input,select')&&!window.getSelection()?.toString())openWatchHistory(this.dataset.id)" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openWatchHistory(this.dataset.id)}"><td><div class="watch-name"><span class="ticker">${esc(r.ticker)}</span><small class="muted watch-count">${r.noteCount} 条记录</small></div><div class="watch-tags"><span class="watch-tag tag-category">${esc(category)}</span>${watchSection==='held'?'<span class="watch-tag tag-held">持仓</span>':''}<span class="watch-tag ${meta.status==='做交易'?'tag-trade':meta.status==='观察'?'tag-observe':'tag-neutral'}">${esc(meta.status)}</span></div></td><td>${r.id?`<div class="noteclip">${esc(r.content)}</div>${r.attachments?.length?`<small class="muted watch-attachment">📎 ${r.attachments.length} 个附件</small>`:''}`:'<span class="muted">暂无笔记</span>'}</td><td class="muted">${esc(r.date||'—')}</td><td><div class="watch-row-actions">${r.id?`<button class="btn small" onclick="openEdit('${r.id}')">查看</button>`:''}<button class="btn small" onclick="openNewForInstrument('${r.instrumentId}')">＋笔记</button>${watchSection==='observe'?`<button class="watch-remove" title="移出观察，不删除笔记" onclick="removeFromObservation('${r.instrumentId}')">移出</button>`:''}</div></td></tr>`
  }
  if(!arr.length)html+=`<tr><td colspan="4"><div class="empty-state">${base.length?'暂无符合条件的标的':watchSection==='held'?'暂无持仓标的，请在标的维护中设置持仓':'暂无观察标的，请点击「选择观察标的」'}</div></td></tr>`;
  html+='</tbody></table></div>';
- document.getElementById('view').innerHTML=watchSectionsBar()+'<div class="category-layout">'+categoryNavigation('watch',groups,counts)+'<div class="category-main">'+html+'</div></div>'
+ document.getElementById('view').innerHTML=watchSectionsBar()+'<div class="category-layout">'+categoryNavigation('watch',groups,counts)+'<div class="category-main">'+html+'</div></div>'+marketRail(groups,counts);bindMarketRail()
 }
 function renderGrouped(rs){let tickers=[...new Set(rs.map(r=>r.ticker))].sort((a,b)=>a.localeCompare(b));let h='<div style="padding:16px">';if(!tickers.length){h+='<div class="empty-state">暂无记录</div>'}tickers.forEach(t=>{let arr=rs.filter(r=>r.ticker===t).sort((a,b)=>new Date(b.updated||b.created)-new Date(a.updated||a.created));h+=`<section style="border:1px solid var(--line);border-radius:9px;margin-bottom:14px;overflow:hidden"><div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#fafbfd;border-bottom:1px solid var(--line)"><div class="ticker">${esc(t)} <small>${arr.length} 条记录</small></div><button class="btn small" onclick="openNewForTicker('${esc(t)}')">＋ 新增</button></div><div>`;arr.forEach(r=>{h+=`<div style="display:flex;gap:14px;padding:13px 14px;border-bottom:1px solid var(--line);align-items:flex-start"><div style="width:120px;flex-shrink:0;color:var(--muted);font-size:12px">${dateTime(r.updated||r.created)}<div style="margin-top:3px">${esc(r.date||'')}</div></div><div style="flex:1;min-width:0"><div class="noteclip" style="max-width:none;white-space:pre-wrap">${esc(r.content)}</div>${r.attachments?.length?`<div class="muted" style="font-size:12px;margin-top:5px">📎 ${r.attachments.length} 个附件</div>`:''}</div><button class="btn small" onclick="openEdit('${r.id}')">查看 / 编辑</button></div>`});h+='</div></section>'});h+='</div>';document.getElementById('view').innerHTML=h}
-function openNewForTicker(t){openNew();let inst=instruments.find(x=>x.name===t);document.getElementById('fTicker').value=inst?.id||''}
+function openNewForTicker(t){openNew();let inst=instruments.find(x=>x.name===t);document.getElementById('fTicker').selectId(inst?.id||'')}
 function renderCalendar(rs){let ds=weekDates();document.getElementById('weeklabel').textContent=weekLabel(ds);let tickers=[...new Set(rs.map(r=>r.ticker))].sort((a,b)=>a.localeCompare(b));let h='<div class="calendar"><div class="calgrid"><div class="calhead" style="text-align:left">标的 / 日期</div>'+ds.map((d,i)=>`<div class="calhead ${fmt(d)===fmt(new Date())?'today':''}">${['周一','周二','周三','周四','周五','周六','周日'][i]}<br>${dateLabel(d)}</div>`).join('');tickers.forEach(t=>{h+=`<div class="tickercol">${esc(t)}</div>`;ds.forEach(d=>{let cell=rs.filter(r=>r.ticker===t&&r.date===fmt(d)).sort((a,b)=>new Date(a.updated)-new Date(b.updated));h+='<div class="calcell">'+cell.map(r=>`<div class="event ${module==='analysis'?'analysis':''}" onclick="openEdit('${r.id}')" title="点击查看详情">${esc(r.content.slice(0,65))}${r.content.length>65?'…':''}</div>`).join('')+'</div>'})});if(!tickers.length)h+='<div class="empty-state" style="grid-column:span 8">本周暂无记录</div>';h+='</div></div>';document.getElementById('view').innerHTML=h}
 function openNew(){editingId=null;drawerMode='record';files=[];showDrawer({module,ticker:'',date:fmt(new Date()),content:'',status:module==='watch'?'观察':'',attachments:[]})}
 function openEdit(id){editingId=id;drawerMode='record';let r=records.find(x=>x.id===id);files=[...(r.attachments||[])];showDrawer(r)}
-function tickerOptions(items,selected=''){return '<option value="">请选择标的</option>'+items.map(x=>`<option value="${esc(x.id)}" ${selected===x.id?'selected':''}>${esc(x.name)}${x.code?'（'+esc(x.code)+'）':''}${x.abbreviation?' · '+esc(x.abbreviation):''}</option>`).join('')}
-function filterTickerOptions(){const input=document.getElementById('fTickerSearch'),select=document.getElementById('fTicker'),selected=select.value;const matched=orderedInstruments().filter(x=>instrumentMatches(x,input.value));const current=instruments.find(x=>x.id===selected);const visible=current&&!matched.some(x=>x.id===selected)?[current,...matched]:matched;select.innerHTML=tickerOptions(visible,selected);select.value=selected;document.getElementById('fTickerResult').textContent=input.value.trim()?(matched.length?'匹配 '+matched.length+' 个标的'+(matched.length===1?' · 回车可选择':''):'没有匹配的标的'):''}
-function chooseTickerMatch(){const input=document.getElementById('fTickerSearch'),matched=orderedInstruments().filter(x=>instrumentMatches(x,input.value));if(input.value.trim()&&matched.length===1){document.getElementById('fTicker').value=matched[0].id;filterTickerOptions()}document.getElementById('fTicker').focus()}
-function showDrawer(r){document.getElementById('drawerTitle').textContent=editingId?'记录详情 / 编辑':'新建记录';document.getElementById('deleteBtn').style.display=editingId?'':'none';let selected=(instruments.find(x=>x.id===r.instrumentId)||instruments.find(x=>x.name===r.ticker))?.id||'';document.getElementById('drawerbody').innerHTML=`<div class="field"><label for="fTicker">标的（从标的库选择）</label><input id="fTickerSearch" class="ticker-search" aria-label="搜索标的" placeholder="按名称、代码或简称搜索…" autocomplete="off" oninput="filterTickerOptions()" onkeydown="if(event.key==='Enter'){event.preventDefault();chooseTickerMatch()}"><select id="fTicker">${tickerOptions(orderedInstruments(),selected)}</select><small class="muted" id="fTickerResult" aria-live="polite"></small>${!instruments.length?'<small class="muted">请先到「标的维护」添加标的</small>':''}</div><div class="field"><label>记录日期</label><input id="fDate" type="date" value="${r.date||fmt(new Date())}"></div>${module==='watch'?`<div class="field"><label>状态</label><select id="fStatus"><option ${['关注中','观察'].includes(r.status)?'selected':''}>观察</option><option ${r.status==='做交易'?'selected':''}>做交易</option><option ${r.status==='已完成'?'selected':''}>已完成</option><option ${r.status==='已归档'?'selected':''}>已归档</option></select></div>`:''}<div class="field"><label>${module==='watch'?'笔记内容 / 预期操作':'走势分析 / 关键价位 / 操作思路'}</label><textarea id="fContent" placeholder="记录你的判断、关注点、预期走势和交易计划…">${esc(r.content||'')}</textarea></div><div class="field"><label>附件</label><div class="attach-zone" tabindex="0"><button type="button" class="btn small" onclick="document.getElementById('fFiles').click()">＋ 选择文件</button><input type="file" id="fFiles" multiple hidden style="display:none" onchange="addFiles(event)"><div>或直接粘贴图片 / 文件（⌘V / Ctrl+V）</div></div><div class="attachment" id="attachPreview" style="margin-top:9px"></div></div>${editingId?`<div class="muted" style="font-size:12px">创建时间：${dateTime(r.created)}<br>最近更新：${dateTime(r.updated)}</div>`:''}${module==='watch'&&editingId?`<div class="historylist"><b>历史记录</b>${records.filter(x=>x.module===module&&x.ticker===r.ticker&&x.id!==r.id).sort((a,b)=>new Date(b.updated)-new Date(a.updated)).map(x=>`<div class="historyitem"><b>${x.date}</b> · ${esc(x.content.slice(0,140))}${x.content.length>140?'…':''}</div>`).join('')||'<div class="muted" style="padding:8px">暂无历史版本</div>'}</div>`:''}`;document.getElementById('overlay').style.display='block';refreshAttach()}
+function setupTickerPicker(selected){
+ const input=document.getElementById('tickerInput'),list=document.getElementById('tickerList'),field=document.getElementById('fTicker');
+ const all=orderedInstruments();
+ let matches=[],active=-1,typing=false;
+ function hide(){list.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant')}
+ function selectId(id){
+  const item=all.find(i=>i.id===id);field.value=item?.id||'';
+  input.value=item?item.name+(item.code?'（'+item.code+'）':''):'';
+  typing=false;hide()
+ }
+ field.selectId=selectId;selectId(selected);
+ function highlight(n){
+  list.children[active]?.classList.remove('active');active=n;
+  const row=list.children[n];
+  if(!row){input.removeAttribute('aria-activedescendant');return}
+  row.classList.add('active');input.setAttribute('aria-activedescendant',row.id);
+  if(row.offsetTop<list.scrollTop)list.scrollTop=row.offsetTop;
+  else if(row.offsetTop+row.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=row.offsetTop+row.offsetHeight-list.clientHeight
+ }
+ function show(){
+  matches=all.filter(i=>instrumentMatches(i,typing?input.value:''));
+  list.innerHTML=matches.map((i,n)=>`<div role="option" id="tickerOpt${n}" data-pos="${n}" aria-selected="${field.value===i.id}"><span>${esc(i.name)}</span><small>${esc([i.code,i.abbreviation].filter(Boolean).join(' · '))}</small></div>`).join('')||`<div class="no-match">${all.length?'没有匹配的标的':'请先到「标的维护」添加标的'}</div>`;
+  list.hidden=false;input.setAttribute('aria-expanded','true');list.scrollTop=0;active=-1;
+  const prior=typing?-1:matches.findIndex(i=>i.id===field.value);
+  highlight(matches.length?Math.max(0,prior):-1)
+ }
+ input.onfocus=()=>{show();input.select()};
+ input.onclick=()=>{if(list.hidden)show();if(!typing)input.select()};
+ input.oninput=()=>{typing=true;show()};
+ input.onblur=()=>selectId(field.value);
+ input.onkeydown=e=>{
+  if(e.isComposing||e.keyCode===229)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();selectId(field.value);input.select();return}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+   e.preventDefault();if(list.hidden){show();return}
+   if(matches.length)highlight((active+(e.key==='ArrowDown'?1:-1)+matches.length)%matches.length)
+  }else if(e.key==='Enter'&&!list.hidden){
+   e.preventDefault();if(matches[active]){selectId(matches[active].id);input.select()}
+  }
+ };
+ list.onmousedown=e=>e.preventDefault();
+ list.onclick=e=>{const row=e.target.closest('[data-pos]');if(row&&matches[row.dataset.pos]){selectId(matches[row.dataset.pos].id);input.select()}}
+}
+function showDrawer(r){document.getElementById('drawerTitle').textContent=editingId?'记录详情 / 编辑':'新建记录';document.getElementById('deleteBtn').style.display=editingId?'':'none';let selected=(instruments.find(x=>x.id===r.instrumentId)||instruments.find(x=>x.name===r.ticker))?.id||'';document.getElementById('drawerbody').innerHTML=`<div class="field"><label for="tickerInput">标的</label><div class="ticker-picker"><input type="hidden" id="fTicker"><input id="tickerInput" role="combobox" aria-autocomplete="list" aria-controls="tickerList" aria-expanded="false" autocomplete="off" spellcheck="false" placeholder="搜索名称、代码或简称…"><div id="tickerList" role="listbox" aria-label="标的列表" hidden></div></div></div><div class="field"><label>记录日期</label><input id="fDate" type="date" value="${r.date||fmt(new Date())}"></div>${module==='watch'?`<div class="field"><label>状态</label><select id="fStatus"><option ${['关注中','观察'].includes(r.status)?'selected':''}>观察</option><option ${r.status==='做交易'?'selected':''}>做交易</option><option ${r.status==='已完成'?'selected':''}>已完成</option><option ${r.status==='已归档'?'selected':''}>已归档</option></select></div>`:''}<div class="field"><label>${module==='watch'?'笔记内容 / 预期操作':'走势分析 / 关键价位 / 操作思路'}</label><textarea id="fContent" placeholder="记录你的判断、关注点、预期走势和交易计划…">${esc(r.content||'')}</textarea></div><div class="field"><label>附件</label><div class="attach-zone" tabindex="0"><button type="button" class="btn small" onclick="document.getElementById('fFiles').click()">＋ 选择文件</button><input type="file" id="fFiles" multiple hidden style="display:none" onchange="addFiles(event)"><div>或直接粘贴图片 / 文件（⌘V / Ctrl+V）</div></div><div class="attachment" id="attachPreview" style="margin-top:9px"></div></div>${editingId?`<div class="muted" style="font-size:12px">创建时间：${dateTime(r.created)}<br>最近更新：${dateTime(r.updated)}</div>`:''}${module==='watch'&&editingId?`<div class="historylist"><b>历史记录</b>${records.filter(x=>x.module===module&&x.ticker===r.ticker&&x.id!==r.id).sort((a,b)=>new Date(b.updated)-new Date(a.updated)).map(x=>`<div class="historyitem"><b>${x.date}</b> · ${esc(x.content.slice(0,140))}${x.content.length>140?'…':''}</div>`).join('')||'<div class="muted" style="padding:8px">暂无历史版本</div>'}</div>`:''}`;document.getElementById('overlay').style.display='block';setupTickerPicker(selected);refreshAttach()}
 function closeDrawer(){document.getElementById('overlay').style.display='none';document.querySelector('.drawerfoot div button.btn.primary').onclick=saveRecord;document.querySelector('.drawerfoot div button.btn').onclick=closeDrawer;drawerMode='record'}
 let pendingAttachments=0;
 async function appendAttachments(arr){
@@ -531,12 +965,26 @@ async function appendAttachments(arr){
 function addFiles(e){const arr=Array.from(e.target.files);e.target.value='';appendAttachments(arr)}
 document.addEventListener('paste',e=>{if(drawerMode!=='record'||document.getElementById('overlay').style.display!=='block'||document.getElementById('authOverlay').style.display==='flex'||!document.getElementById('attachPreview'))return;const cd=e.clipboardData;if(!cd)return;const arr=Array.from(cd.files||[]);if(!arr.length)for(const item of Array.from(cd.items||[])){if(item.kind==='file'){const f=item.getAsFile();if(f)arr.push(f)}}if(!arr.length)return;e.preventDefault();appendAttachments(arr)});
 function refreshAttach(){const el=document.getElementById('attachPreview');if(!el)return;el.replaceChildren();files.forEach((f,i)=>{const item=document.createElement('div');item.className='attach-item';const image=/^data:image\/(png|jpeg|gif|webp|bmp|avif|svg\+xml)[;,]/i.test(f.data||'');const preview=document.createElement(image?'img':'div');if(image){preview.src=f.data;preview.alt=f.name||'图片'}else{preview.className='attach-file';preview.textContent='📄 文件'}item.append(preview);const name=document.createElement('div');name.className='attach-name';name.textContent=f.name||'附件';name.title=name.textContent;item.append(name);const controls=document.createElement('div');controls.className='attach-controls';const dl=document.createElement('button');dl.className='btn small';dl.textContent='下载';dl.onclick=()=>downloadAttachment(i);const rm=document.createElement('button');rm.className='btn small';rm.textContent='移除';rm.onclick=()=>removeFile(i);controls.append(dl,rm);item.append(controls);el.append(item)})}
-function downloadAttachment(i){const f=files[i];if(!f||!/^data:[^,]*;base64,/i.test(f.data||''))return;try{const raw=atob(f.data.split(',')[1]);const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));const url=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));const a=document.createElement('a');a.href=url;a.download=f.name||'attachment';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){toast('附件下载失败')}}
+function downloadAttachment(i,source=files){const f=source[i];if(!f||!/^data:[^,]*;base64,/i.test(f.data||''))return;try{const raw=atob(f.data.split(',')[1]);const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));const url=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));const a=document.createElement('a');a.href=url;a.download=f.name||'attachment';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){toast('附件下载失败')}}
 function removeFile(i){files.splice(i,1);refreshAttach()}
-async function saveRecord(){if(pendingAttachments){toast('附件正在读取，请稍候');return} let instrumentId=document.getElementById('fTicker').value,inst=instruments.find(x=>x.id===instrumentId),ticker=inst?.name||'',date=document.getElementById('fDate').value,content=document.getElementById('fContent').value.trim();if(!inst||!content){toast('请选择标的并填写笔记内容');return}try{const estimate=JSON.stringify(records.filter(x=>x.id!==editingId)).length+JSON.stringify(files).length+content.length;if(estimate>4500000){toast('本地附件容量接近上限，请减少附件后保存');return}}catch(e){toast('附件容量检查失败');return}let now=new Date().toISOString();let r;if(editingId){r=records.find(x=>x.id===editingId);Object.assign(r,{instrumentId:inst.id,ticker,tickerCode:inst.code||'',date,content,status:document.getElementById('fStatus')?.value||r.status,attachments:files,updated:now})}else{r={id:crypto.randomUUID(),module,instrumentId:inst.id,ticker,tickerCode:inst.code||'',date,content,status:document.getElementById('fStatus')?.value||'',attachments:files,created:now,updated:now};records.push(r)}saveLocal();try{if(currentUser)await persistRecord(r);closeDrawer();render();toast(currentUser?'已保存并同步云端':'已保存到本地')}catch(e){toast('本地已保存，云端同步失败：'+e.message)}}
-async function deleteCurrent(){if(!editingId)return;if(!confirm('确认删除这条记录？删除后无法恢复。'))return;let r=records.find(x=>x.id===editingId);try{await removeCloudRecord(r);records=records.filter(x=>x.id!==editingId);saveLocal();closeDrawer();render();toast('已删除')}catch(e){toast('云端删除失败：'+e.message)}}
+async function saveRecord(){if(pendingAttachments){toast('附件正在读取，请稍候');return} let instrumentId=document.getElementById('fTicker').value,inst=instruments.find(x=>x.id===instrumentId),ticker=inst?.name||'',date=document.getElementById('fDate').value,content=document.getElementById('fContent').value.trim();if(!inst||!content){toast('请选择标的并填写笔记内容');return}
+let now=new Date().toISOString();let r;if(editingId){r={...records.find(x=>x.id===editingId)};Object.assign(r,{instrumentId:inst.id,ticker,tickerCode:inst.code||'',date,content,status:document.getElementById('fStatus')?.value||r.status,attachments:files,updated:now})}else{r={id:crypto.randomUUID(),module,instrumentId:inst.id,ticker,tickerCode:inst.code||'',date,content,status:document.getElementById('fStatus')?.value||'',attachments:files,created:now,updated:now}}await stageNote(r)}
+async function deleteCurrent(){if(!editingId)return;const r=records.find(x=>x.id===editingId);if(r&&confirm('删除这条笔记？已上传的笔记将在下次同步时从云端删除。'))await stageNote(r,true)}
+
+async function exportSnapshots(){
+ const items=[];
+ try{if(cacheDB){const d=await readSnapshot('beforeLogin');if(d)items.push(['上次登录前',d])}}catch{}
+ try{const d=legacyData();if(d.records.length||d.instruments.length)items.push(['旧版本地缓存',d])}catch{}
+ try{for(const k of Object.keys(localStorage).filter(k=>k.startsWith('personalTradingJournal_preCloudBackup_')).sort().reverse()){
+ try{items.push([k.split('_')[2],JSON.parse(readLocal(k))])}catch{}
+ }}catch{}
+ if(!items.length)return toast('此浏览器没有历史备份');
+ const n=prompt('输入备份编号，仅下载，不写入云端\n'+items.map(([label,d],i)=>(i+1)+'. '+label+' · '+d.instruments.length+' 个标的 / '+d.records.length+' 条笔记').join('\n'),'1');
+ const item=items[Number(n)-1];if(!item)return;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(item[1])],{type:'application/json'}));a.download='交易工作台-'+item[0]+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
 function exportData(){let blob=new Blob([JSON.stringify({records,instruments},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='交易工作台完整备份.json';a.click();URL.revokeObjectURL(a.href)}
-function importData(e){let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);if(Array.isArray(d)){records=d}else if(Array.isArray(d.records)){records=d.records;const prior=new Map(instruments.map(i=>[i.id,i]));instruments=Array.isArray(d.instruments)?d.instruments.map(i=>{const old=prior.get(i.id)||{};for(const k of ['industries','abbreviation','is_observing'])if(!Object.hasOwn(i,k)&&Object.hasOwn(old,k))i[k]=old[k];if(Object.hasOwn(i,'industries'))i.industries=industriesOf(i.industries);return i}):[]}else throw Error();migrateInstruments();saveLocal();render();toast('导入成功；登录后可迁移至云端')}catch{toast('文件格式不正确')}e.target.value=''};reader.readAsText(file)}
+function importData(e){if(queue.size||syncBusy||noteBusy){e.target.value='';return toast('请先同步待处理的笔记，再导入备份')}let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=async()=>{try{let d=JSON.parse(reader.result);if(!Array.isArray(d)&&!Array.isArray(d?.records))throw Error();if(!(Array.isArray(d)?d.length:d.records.length||d.instruments?.length))return toast('已阻止导入空备份');if(currentUser){cloudReady=false;setCloudStatus('导入保护模式 · 手动同步仅补新增')}if(Array.isArray(d)){records=d}else if(Array.isArray(d.records)){records=d.records;const prior=new Map(instruments.map(i=>[i.id,i]));instruments=Array.isArray(d.instruments)?d.instruments.map(i=>{const old=prior.get(i.id)||{};for(const k of ['industries','abbreviation','is_observing'])if(!Object.hasOwn(i,k)&&Object.hasOwn(old,k))i[k]=old[k];if(Object.hasOwn(i,'industries'))i.industries=industriesOf(i.industries);return i}):[]}else throw Error();migrateInstruments();await saveLocal();render();toast('导入成功；登录后可迁移至云端')}catch{toast('文件格式不正确')}e.target.value=''};reader.readAsText(file)}
 const instrumentCategories=['A股','港股','美股','其他海外市场','大宗商品','加密货币','外汇','债券','其他'];
 let instrumentCategoryFilter='all';
 function categoryOptions(selected){return ['未分类',...instrumentCategories,...(selected&&!instrumentCategories.includes(selected)&&selected!=='未分类'?[selected]:[])].map(c=>`<option value="${esc(c)}" ${c===(selected||'未分类')?'selected':''}>${esc(c)}</option>`).join('')}
@@ -575,7 +1023,7 @@ async function saveSortDialog(){
  if(!sortDirty.size){closeSortDialog();return}
  const before=new Map(instruments.map(x=>[x.id,x.sort_order])),changed=[];
  for(const c of sortDirty){const ids=sortDraft.get(c)||[];ids.forEach((id,i)=>{const x=instruments.find(y=>y.id===id&&(y.category||'未分类')===c);if(x&&x.sort_order!==i){x.sort_order=i;changed.push(x)}})}
- try{saveLocal()}catch(e){for(const x of instruments)x.sort_order=before.get(x.id);toast('本地保存失败：'+e.message);return}
+ try{await saveLocal()}catch(e){for(const x of instruments)x.sort_order=before.get(x.id);toast('本地保存失败：'+e.message);return}
  sortSaving=true;instrumentSaving=true;
  const btn=document.getElementById('sortSave');btn.textContent='保存中…';
  document.querySelectorAll('#instrumentSortDialog button,#instrumentSortDialog select').forEach(x=>x.disabled=true);renderSortList();
@@ -588,14 +1036,44 @@ async function saveSortDialog(){
 function renderInstruments(){const arr=visibleInstruments();const cats=[...new Set(['未分类',...instrumentCategories,...instruments.map(x=>x.category||'未分类')])];const groups=[...new Set(arr.map(x=>x.category||'未分类'))];const counts=countCategories(arr,x=>x.category||'未分类');let h=`<div class="category-layout">${categoryNavigation('inst',groups,counts)}<div class="category-main"><div class="tablewrap"><div class="inst-tools"><span class="muted">共 ${instruments.length} 个标的 · 当前 ${arr.length} 个</span><div class="inst-actions"><input class="search" id="instSearch" placeholder="搜索名称、代码、简称、行业…" value="${esc(instrumentSearch)}" oninput="instrumentSearch=this.value;const pos=this.selectionStart;renderInstruments();const el=document.getElementById('instSearch');el.focus();el.setSelectionRange(pos,pos)"><select class="search" style="width:130px" onchange="instrumentCategoryFilter=this.value;renderInstruments();document.querySelector('.content').scrollTop=0"><option value="all">全部分类</option>${cats.map(c=>`<option value="${esc(c)}" ${c===instrumentCategoryFilter?'selected':''}>${esc(c)}</option>`).join('')}</select><button class="btn small" onclick="openSortDialog()">↕ 排序设置</button><button class="btn primary small" onclick="openInstrumentEditor()">＋ 添加标的</button></div></div><div class="inst-batch"><span>已选 ${arr.filter(x=>selectedInstruments.has(x.id)).length} 项（当前筛选范围）</span><select class="search" style="width:140px" onchange="if(this.value)batchInstrument('category',this.value)"><option value="">批量修改分类</option>${cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select><select class="search" style="width:140px" onchange="if(this.value)batchInstrument('is_holding',this.value==='true')"><option value="">批量修改持仓</option><option value="true">设为持仓</option><option value="false">设为未持仓</option></select><button class="btn small" onclick="selectedInstruments.clear();renderInstruments()">取消选择</button></div><table class="table inst-table category-table"><thead><tr><th><input type="checkbox" aria-label="选择当前全部标的" ${arr.length&&arr.every(x=>selectedInstruments.has(x.id))?'checked':''} onchange="visibleInstruments().forEach(x=>this.checked?selectedInstruments.add(x.id):selectedInstruments.delete(x.id));renderInstruments()"></th><th>标的名称</th><th>代码</th><th>简称</th><th>标的分类</th><th>行业</th><th>是否持仓</th><th>关联记录</th><th>操作</th></tr></thead><tbody>`;let lastCategory=null;arr.forEach(x=>{const category=x.category||'未分类';if(category!==lastCategory){h+=`<tr class="category-group" id="inst-group-${groups.indexOf(category)}"><td colspan="9">${esc(category)} <small>${arr.filter(i=>(i.category||'未分类')===category).length} 个标的</small></td></tr>`;lastCategory=category}let count=records.filter(r=>r.instrumentId===x.id||r.ticker===x.name).length;h+=`<tr><td><input type="checkbox" aria-label="选择标的" ${selectedInstruments.has(x.id)?'checked':''} onchange="this.checked?selectedInstruments.add('${x.id}'):selectedInstruments.delete('${x.id}');renderInstruments()"></td><td><input class="inst-cell" aria-label="标的名称" maxlength="60" value="${esc(x.name)}" onchange="editInstrumentCell('${x.id}','name',this.value)" onkeydown="if(event.key==='Enter')this.blur()"></td><td><input class="inst-cell" aria-label="标的代码" maxlength="40" placeholder="—" value="${esc(x.code||'')}" onchange="editInstrumentCell('${x.id}','code',this.value)" onkeydown="if(event.key==='Enter')this.blur()"></td><td><input class="inst-cell" aria-label="标的简称" maxlength="100" placeholder="—" value="${esc(x.abbreviation||'')}" onchange="editInstrumentCell('${x.id}','abbreviation',this.value)" onkeydown="if(event.key==='Enter')this.blur()"></td><td><select class="inst-cell" aria-label="标的分类" onchange="editInstrumentCell('${x.id}','category',this.value)">${categoryOptions(x.category)}</select></td><td>${industryCell(x)}</td><td><label class="inst-hold"><input type="checkbox" ${x.is_holding===true?'checked':''} onchange="editInstrumentCell('${x.id}','is_holding',this.checked)">${x.is_holding===true?'是':'否'}</label></td><td>${count}</td><td><button class="btn small" style="color:#d9534f" onclick="deleteInstrument('${x.id}')">删除</button></td></tr>`});if(!arr.length)h+='<tr><td colspan="9"><div class="empty-state">暂无符合条件的标的</div></td></tr>';document.getElementById('view').innerHTML=h+'</tbody></table></div></div></div>';if(instrumentSaving)document.querySelectorAll('.inst-table input,.inst-table select,.inst-table button,.inst-batch select,.inst-actions button').forEach(el=>el.disabled=true)}
 async function editInstrumentCell(id,key,value){if(instrumentSaving)return;const x=instruments.find(i=>i.id===id);if(!x)return;if(key==='name'||key==='code'||key==='abbreviation')value=value.trim();if(key==='name'&&(!value||instruments.some(i=>i.id!==id&&i.name.toLowerCase()===value.toLowerCase()))){toast('标的名称不能为空或重复');renderInstruments();return}if(key==='industries'){value=industriesOf(value);if(JSON.stringify(value)===JSON.stringify(industriesOf(x[key]))){renderInstruments();return}}if(x[key]===value)return;await applyInstrumentChanges([x],key,value)}
 async function batchInstrument(key,value){if(instrumentSaving)return;const items=visibleInstruments().filter(x=>selectedInstruments.has(x.id));if(!items.length){toast('请先勾选标的');renderInstruments();return}await applyInstrumentChanges(items,key,value)}
-async function applyInstrumentChanges(items,key,value){instrumentSaving=true;const old=JSON.stringify({instruments,records});try{for(const x of items){const oldName=x.name;if(key==='category'&&(x.category||'未分类')!==value)x.sort_order=null;x[key]=value;if(key==='name'||key==='code')records.filter(r=>r.instrumentId===x.id||r.ticker===oldName).forEach(r=>{r.instrumentId=x.id;r.ticker=x.name;r.tickerCode=x.code||''})}saveLocal()}catch(e){const backup=JSON.parse(old);instruments=backup.instruments;records=backup.records;instrumentSaving=false;renderInstruments();toast('本地保存失败：'+e.message);return}renderInstruments();try{if(currentUser){for(const x of items)await persistInstrument(x)}toast(currentUser?'已保存并同步云端':'已保存到本地')}catch(e){toast('本地已保存，云端同步失败：'+e.message);setCloudStatus('云端同步失败')}finally{instrumentSaving=false;if(module==='instruments')renderInstruments()}}
+async function applyInstrumentChanges(items,key,value){instrumentSaving=true;const old=JSON.stringify({instruments,records});try{for(const x of items){const oldName=x.name;if(key==='category'&&(x.category||'未分类')!==value)x.sort_order=null;x[key]=value;if(key==='name'||key==='code')records.filter(r=>r.instrumentId===x.id||r.ticker===oldName).forEach(r=>{r.instrumentId=x.id;r.ticker=x.name;r.tickerCode=x.code||''})}await saveLocal()}catch(e){const backup=JSON.parse(old);instruments=backup.instruments;records=backup.records;instrumentSaving=false;renderInstruments();toast('本地保存失败：'+e.message);return}renderInstruments();try{if(currentUser){for(const x of items)await persistInstrument(x)}toast(currentUser?'已保存并同步云端':'已保存到本地')}catch(e){toast('本地已保存，云端同步失败：'+e.message);setCloudStatus('云端同步失败')}finally{instrumentSaving=false;if(module==='instruments')renderInstruments()}}
 function openInstrumentEditor(id=''){drawerMode='instrument';editingInstrumentId=id;let x=instruments.find(i=>i.id===id)||{name:'',code:''};document.getElementById('drawerTitle').textContent=id?'编辑标的':'添加标的';document.getElementById('deleteBtn').style.display='none';document.getElementById('drawerbody').innerHTML=`<div class="field"><label>标的名称 <span style="color:var(--red)">*</span></label><input id="iName" maxlength="60" value="${esc(x.name)}" placeholder="例如：英伟达、黄金、沪深300"></div><div class="field"><label>标的代码（选填）</label><input id="iCode" maxlength="40" value="${esc(x.code||'')}" placeholder="例如：NVDA、XAUUSD、510300"></div><div class="field"><label>简称（选填）</label><input id="iAbbreviation" maxlength="100" value="${esc(x.abbreviation||'')}" placeholder="例如：YWD、NVIDIA、HS300"></div><div class="field"><label>标的分类（选填）</label><select id="iCategory">${categoryOptions(x.category)}</select></div><div class="field"><label for="iIndustries">行业（选填，可填写多个）</label><input id="iIndustries" value="${esc(industriesOf(x.industries).join('、'))}" placeholder="用顿号或逗号分隔，如 光伏、PCB" oninput="document.getElementById('industryPreview').innerHTML=industryTags(this.value)"><div class="industry-tags" id="industryPreview">${industryTags(x.industries)}</div></div><div class="field"><label>是否持仓</label><select id="iHolding"><option value="false" ${x.is_holding!==true?'selected':''}>否</option><option value="true" ${x.is_holding===true?'selected':''}>是</option></select></div><div class="muted" style="font-size:12px">保存后，该标的即可在「盯盘标的」和「标的追踪笔记」中被选择。</div>`;document.querySelector('.drawerfoot div button.btn.primary').onclick=saveInstrument;document.querySelector('.drawerfoot div button.btn').onclick=closeDrawer;document.getElementById('overlay').style.display='block'}
-async function saveInstrument(){let name=document.getElementById('iName').value.trim(),code=document.getElementById('iCode').value.trim(),abbreviation=document.getElementById('iAbbreviation').value.trim(),industries=industriesOf(document.getElementById('iIndustries').value),category=document.getElementById('iCategory').value,is_holding=document.getElementById('iHolding').value==='true';if(!name){toast('请填写标的名称');return}if(instruments.some(x=>x.name.toLowerCase()===name.toLowerCase()&&x.id!==editingInstrumentId)){toast('标的名称已存在');return}let old=instruments.find(x=>x.id===editingInstrumentId);let i;if(old){let oldName=old.name;old.name=name;old.code=code;old.abbreviation=abbreviation;old.industries=industries;if((old.category||'未分类')!==category)old.sort_order=null;old.category=category;old.is_holding=is_holding;records.filter(r=>r.instrumentId===old.id||r.ticker===oldName).forEach(r=>{r.instrumentId=old.id;r.ticker=name;r.tickerCode=code});i=old}else{i={id:crypto.randomUUID(),name,code,abbreviation,industries,category,is_holding,is_observing:false};instruments.push(i)}saveLocal();try{if(currentUser){await persistInstrument(i);for(const r of records.filter(x=>x.instrumentId===i.id))await persistRecord(r)}closeDrawer();document.querySelector('.drawerfoot div button.btn.primary').onclick=saveRecord;document.querySelector('.drawerfoot div button.btn').onclick=closeDrawer;render();toast(currentUser?'标的已保存并同步云端':'标的已保存')}catch(e){toast('本地已保存，云端同步失败：'+e.message)}}
-async function deleteInstrument(id){let x=instruments.find(i=>i.id===id);let used=records.some(r=>r.instrumentId===id||r.ticker===x?.name);if(used){toast('该标的已有记录，暂不能删除');return}if(confirm('确认删除标的「'+x.name+'」？')){try{await removeCloudInstrument(id);instruments=instruments.filter(i=>i.id!==id);saveLocal();render();toast('已删除')}catch(e){toast('删除失败：'+e.message)}}}
+async function saveInstrument(){let name=document.getElementById('iName').value.trim(),code=document.getElementById('iCode').value.trim(),abbreviation=document.getElementById('iAbbreviation').value.trim(),industries=industriesOf(document.getElementById('iIndustries').value),category=document.getElementById('iCategory').value,is_holding=document.getElementById('iHolding').value==='true';if(!name){toast('请填写标的名称');return}if(instruments.some(x=>x.name.toLowerCase()===name.toLowerCase()&&x.id!==editingInstrumentId)){toast('标的名称已存在');return}let old=instruments.find(x=>x.id===editingInstrumentId);let i;if(old){let oldName=old.name;old.name=name;old.code=code;old.abbreviation=abbreviation;old.industries=industries;if((old.category||'未分类')!==category)old.sort_order=null;old.category=category;old.is_holding=is_holding;records.filter(r=>r.instrumentId===old.id||r.ticker===oldName).forEach(r=>{r.instrumentId=old.id;r.ticker=name;r.tickerCode=code});i=old}else{i={id:crypto.randomUUID(),name,code,abbreviation,industries,category,is_holding,is_observing:false};instruments.push(i)}await saveLocal();try{if(currentUser){await persistInstrument(i);}closeDrawer();document.querySelector('.drawerfoot div button.btn.primary').onclick=saveRecord;document.querySelector('.drawerfoot div button.btn').onclick=closeDrawer;render();toast(currentUser?'标的已保存并同步云端':'标的已保存')}catch(e){toast('本地已保存，云端同步失败：'+e.message)}}
+async function deleteInstrument(id){let x=instruments.find(i=>i.id===id);let used=records.some(r=>r.instrumentId===id||r.ticker===x?.name);if([...queue.values()].some(d=>d.op==='delete'&&d.r.instrumentId===id))return toast('请先同步笔记删除，再删除标的');if(used){toast('该标的已有记录，暂不能删除');return}if(confirm('确认删除标的「'+x.name+'」？')){try{await removeCloudInstrument(id);instruments=instruments.filter(i=>i.id!==id);await saveLocal();render();toast('已删除')}catch(e){toast('删除失败：'+e.message)}}}
 function dateTime(s){if(!s)return'-';let d=new Date(s);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',3000)}
-async function init(){migrateInstruments();saveLocal();render();updateAuthUI();const {data:{session}}=await supabaseClient.auth.getSession();if(session){currentUser=session.user;updateAuthUI();try{await loadCloudData();setCloudStatus('云端已连接 · '+currentUser.email)}catch(e){setCloudStatus('云端连接失败');alert('云端加载失败：'+e.message)}}}
-supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'&&currentUser){currentUser=null;cloudReady=false;updateAuthUI()}});
-migrateInstruments();saveLocal();render();init();
+function toast(s){
+ if(cachePaused){
+ if(s.includes('云端同步失败')||s.includes('云端保存失败'))s='修改仅在当前页面，请立即导出。'+s.slice(s.indexOf('云端'));
+ else if(!currentUser&&/已保存|标的已保存|已删除/.test(s)||s.includes('导入成功'))s='仅当前页面有效，请导出备份';
+ }
+ let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',3000)}
+async function init(){
+ render();updateAuthUI();if(!supabaseClient){setCloudStatus('登录组件未加载');openAuth();document.getElementById('authError').textContent='Supabase 登录组件未加载，请检查 jsDelivr 连接后刷新页面。';return}let stage='恢复登录会话失败';
+ try{
+ const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;
+ if(!data?.session||authBusy)return;
+ stage='已登录，加载云端数据失败';await finishLogin(data.session.user)
+ }catch(e){if(authBusy)return;setCloudStatus(stage);openAuth();document.getElementById('authError').textContent=stage+'：'+authDetail(e)}
+}
+supabaseClient?.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'&&currentUser){currentUser=null;cloudReady=false;updateAuthUI()}});
+const phoneSize=matchMedia('(max-width:760px),(max-height:500px) and (max-width:950px) and (pointer:coarse)');
+function setupMobile(){
+ document.querySelector('.content').addEventListener('scroll',trackMarket,{passive:true});window.addEventListener('resize',trackMarket);
+ const menu=document.getElementById('phoneMenu'),nav=document.getElementById('sideNav'),trigger=document.getElementById('menuTrigger'),detail=document.getElementById('watchHistory'),more=document.getElementById('moreWrap');
+ trigger.onclick=()=>{menu.append(nav);menu.showModal();trigger.setAttribute('aria-expanded','true')};
+ menu.onclose=()=>{document.querySelector('.app').prepend(nav);trigger.setAttribute('aria-expanded','false')};
+ menu.onclick=e=>{if(e.target.closest('.nav[data-module]')||e.target===menu&&e.clientX>=menu.getBoundingClientRect().right)menu.close()};
+ phoneSize.addEventListener('change',()=>{if(menu.open)menu.close()});
+ more.querySelector('.more-btn').addEventListener('click',()=>{if(phoneSize.matches)more.classList.toggle('phone-open')});
+ document.addEventListener('click',e=>{if(!e.target.closest('.more-btn'))more.classList.remove('phone-open')});
+ detail.addEventListener('close',()=>{if(history.state?.watchDetail)history.back()});
+ window.addEventListener('popstate',e=>{
+ if(detail.open&&!e.state?.watchDetail){const photo=document.getElementById('photoView');if(photo.open)photo.close();detail.close()}
+ else if(!detail.open&&e.state?.watchDetail&&phoneSize.matches&&module==='watch')openWatchHistory(e.state.watchDetail)
+ });
+ if(history.state?.watchDetail)history.replaceState(null,'')
+}
+setupMobile();
+(async()=>{const app=document.querySelector('.app');app.inert=true;try{await restoreCache();cacheHint();migrateInstruments();await init()}finally{app.inert=false}})();
 </script></body></html>
