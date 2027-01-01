@@ -438,6 +438,13 @@ button.history-photo{display:block;width:100%;padding:0;margin-top:10px;cursor:z
  #view:has(#marketRail) .watch-sections{padding-right:45px}
  #view:has(#marketRail) .watch-table{margin-bottom:var(--rail-space,0px)}
 }
+.history-note header{flex-wrap:wrap}
+.history-note header [data-pin]{margin-left:auto;color:#59636e;border:1px solid #d1d9e0;border-radius:6px;padding:3px 9px;background:#fff}
+.history-note header [data-edit]{margin-left:2px}
+.history-note header [data-pin]:hover{background:#f6f8fa}
+.history-note header [data-pin][aria-pressed=true]{background:#fff8c5;color:#7d4e00;border-color:#eac54f}
+.history-note.is-pinned{box-shadow:inset 3px 0 #d4a72c;padding-left:12px}
+
 </style></head>
 <body><div class="app"><aside class="sidebar" id="sideNav"><div class="brand"><span class="logo">T</span><span class="brandtext">交易工作台</span></div><div class="navlabel">交易记录</div><button class="nav active" data-module="watch"><span class="ico">◉</span><span>盯盘标的</span></button><button class="nav" data-module="analysis"><span class="ico">▦</span><span>标的追踪笔记</span></button><button class="nav" data-module="instruments"><span class="ico">⌗</span><span>标的维护</span></button><div class="navlabel" style="margin-top:18px">规划中</div><button class="nav" disabled><span class="ico">↗</span><span>交易流水</span></button><button class="nav" disabled><span class="ico">▤</span><span>持仓管理</span></button><button class="nav" disabled><span class="ico">◷</span><span>交易复盘</span></button><div class="sidebarbottom"><span id="sidebarStatus">Supabase 云端同步 · RLS 用户隔离</span><small id="cacheInfo"></small></div></aside><main class="main"><header class="topbar"><button id="menuTrigger" class="phone-only" aria-label="打开菜单" aria-controls="phoneMenu" aria-expanded="false">☰</button><div class="crumb">个人交易管理 / <b id="crumb">盯盘标的</b></div><div class="topactions"><button class="btn small" id="emergencyExport" hidden onclick="exportData()">导出本地数据</button><button class="btn small" id="authBtn" onclick="openAuth()">登录</button><div id="syncArea" class="sync-area" style="display:none"><button class="btn small sync-btn" id="syncBtn" onclick="syncToCloud()">↻ 同步到云端</button><span class="sync-time" id="lastSyncText">最近同步：暂无</span></div><div class="more-wrap" id="moreWrap" style="display:none"><button class="btn small more-btn" type="button" aria-haspopup="true">更多 <span aria-hidden="true">▾</span></button><div class="more-menu"><button type="button" onclick="exportData()">导出数据</button><button type="button" onclick="exportSnapshots()">导出历史备份</button><button type="button" onclick="document.getElementById('importfile').click()">导入数据</button><div class="menu-divider"></div><button type="button" class="danger-item" onclick="confirmSignOut()">退出登录</button></div></div><input id="importfile" type="file" accept="application/json" hidden onchange="importData(event)"></div></header><section class="content"><div class="heading"><div><div class="title" id="pageTitle">盯盘标的</div><div class="subtitle" id="pageSubtitle">跟踪关注标的、盘面判断与预期交易计划</div></div><button class="btn primary" onclick="openNew()">＋ 新建记录</button></div><div class="toolbar"><div class="tabs"><button class="tab active" id="tableTab" onclick="setView('table')">表格</button><button class="tab" id="calendarTab" onclick="setView('calendar')">周历</button><button class="tab" id="groupTab" onclick="setView('grouped')">按标的</button></div><div style="display:flex;align-items:center;gap:8px"><input class="search" id="search" placeholder="搜索标的、简称或笔记…" oninput="render()"><div class="weeknav" id="weeknav" style="display:none"><button class="btn small" onclick="shiftWeek(-1)">‹</button><span class="weeklabel" id="weeklabel"></span><button class="btn small" onclick="shiftWeek(1)">›</button><button class="btn small" onclick="goThisWeek()">本周</button></div></div></div><div class="panel" id="view"></div></section></main></div><div class="overlay" id="overlay" onclick="if(event.target===this)closeDrawer()"><div class="drawer"><div class="drawerhead"><strong id="drawerTitle">新增记录</strong><button onclick="closeDrawer()">✕</button></div><div class="drawerbody" id="drawerbody"></div><div class="drawerfoot"><button class="btn" id="deleteBtn" onclick="deleteCurrent()" style="display:none;color:#d9534f">删除记录</button><div style="margin-left:auto;display:flex;gap:8px"><button class="btn" onclick="closeDrawer()">取消</button><button class="btn primary" onclick="saveRecord()">保存</button></div></div></div></div><div class="toast" id="toast"></div>
 <div class="auth-overlay" id="authOverlay" onclick="if(event.target===this)closeAuth()" aria-hidden="true">
@@ -584,7 +591,10 @@ async function stageNote(r,remove=false){
  records=records.filter(x=>rowKey(noteTable(x),x.id)!==k);if(!remove)records.push(r);
  const ok=await saveLocal();
  if(!ok){records=old;queue=prior;toast('本地保存失败，请保留当前内容并检查浏览器空间')}
- else{retrySync=false;closeDrawer();render();if(!currentUser)toast('已保存在本地，登录后可同步')}
+ else{
+ const original=old.find(x=>x.id===r.id&&x.module==='watch');
+ if(original&&(remove||original.instrumentId!==r.instrumentId)&&watchPins.get(original.instrumentId)===r.id)await changePin(original.instrumentId,r.id);
+ retrySync=false;closeDrawer();render();if(!currentUser)toast('已保存在本地，登录后可同步')}
  noteBusy=false;syncLabel()
 }
 function mergeDrafts(list,items){
@@ -707,7 +717,7 @@ async function loadCloudData(){
  }
  if(!priorOwner&&queue.size&&!movedGuest&&!cloudInstruments.length)throw Error('已保留本地笔记，未迁移到空账号');
  if(!cloudInstruments.length&&priorOwner&&priorOwner!==uid&&(records.length||instruments.length))throw Error('当前账号没有数据，已保护原账号本地记录');
- owner=uid;cacheOwner=uid;queue=pending;retrySync=false;baseline.clear();
+ owner=uid;cacheOwner=uid;await restorePins();queue=pending;retrySync=false;baseline.clear();
  cloudInstruments.forEach((i,n)=>remember('instruments',ir.data[n],instrumentRow(i,uid)));
  const rawNotes=[...tr.data,...ar.data];cloudRecords.forEach((r,n)=>remember(noteTable(r),rawNotes[n],noteRow(r,uid)));
  if(!cloudInstruments.length&&(instruments.length||records.length)){
@@ -798,6 +808,22 @@ function watchFilterBar(cats,total,shown){const states=[...new Set(['观察','�
 function categoryNavigation(prefix,groups,counts){return `<nav class="category-nav" aria-label="分类导航"><strong>分类导航</strong>${groups.map((c,i)=>`<button type="button" data-target="${prefix}-group-${i}" ${i===0?'aria-current="location"':''} onclick="jumpCategoryGroup(this)"><span>${esc(c)}</span><small>${counts[c]||0}</small></button>`).join('')||'<small class="muted">暂无分类</small>'}</nav>`}
 function countCategories(arr,getCategory){const counts=Object.create(null);for(const item of arr){const c=getCategory(item);counts[c]=(counts[c]||0)+1}return counts}
 function jumpCategoryGroup(button){const target=document.getElementById(button.dataset.target),scroller=document.querySelector('.content');if(!target||!scroller)return;button.parentElement.querySelectorAll('button').forEach(b=>b.removeAttribute('aria-current'));button.setAttribute('aria-current','location');const top=target.getBoundingClientRect().top-scroller.getBoundingClientRect().top+scroller.scrollTop-12;scroller.scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+let watchPins=new Map();
+async function restorePins(){
+ const account=cacheOwner;
+ try{const saved=cacheDB?await readSnapshot('watchPins:'+account):null;if(account===cacheOwner)watchPins=new Map(saved||[])}
+ catch{watchPins=new Map()}
+}
+async function changePin(id,noteId){
+ const account=cacheOwner,previous=watchPins.get(id);
+ if(previous===noteId)watchPins.delete(id);else watchPins.set(id,noteId);
+ if(!cacheDB){toast('本地缓存不可用，钉住设置仅本次有效');return}
+ try{await new Promise((resolve,reject)=>{
+ const tx=cacheDB.transaction('snapshots','readwrite');
+ tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(tx.error);
+ tx.objectStore('snapshots').put([...watchPins],'watchPins:'+account)
+ })}catch{toast('未能保存钉住设置，仅本次有效')}
+}
 function historyFor(i){
  return records.filter(r=>r.module==='watch'&&(r.instrumentId?r.instrumentId===i.id:r.ticker===i.name))
  .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||(Date.parse(b.created)||0)-(Date.parse(a.created)||0))
@@ -825,26 +851,40 @@ function openWatchHistory(id){
  document.getElementById('historyAdd').onclick=()=>{dialog.close();openNewForInstrument(id)};
  body.innerHTML=notes.map((r,n)=>{
  const status=r.status==='关注中'?'观察':r.status;
- return `<article class="history-note"><header><strong>${esc(r.date||'未注明日期')}</strong>${status?`<span class="watch-tag ${status==='做交易'?'tag-trade':status==='观察'?'tag-observe':'tag-neutral'}">${esc(status)}</span>`:''}${queue.has(rowKey('trading_notes',r.id))?'<small class="muted">待同步</small>':''}<button data-edit="${n}">编辑</button></header><div class="history-copy">${esc(r.content)}</div>${(r.attachments||[]).map((a,j)=>historyAttachment(a,n,j)).join('')}</article>`
+ return `<article class="history-note"><header><strong>${esc(r.date||'未注明日期')}</strong>${status?`<span class="watch-tag ${status==='做交易'?'tag-trade':status==='观察'?'tag-observe':'tag-neutral'}">${esc(status)}</span>`:''}${queue.has(rowKey('trading_notes',r.id))?'<small class="muted">待同步</small>':''}<button type="button" data-pin="${n}" title="在盯盘表格中优先显示此条笔记">钉住</button><button data-edit="${n}">编辑</button></header><div class="history-copy">${esc(r.content)}</div>${(r.attachments||[]).map((a,j)=>historyAttachment(a,n,j)).join('')}</article>`
  }).join('')||'<div class="sort-empty">暂无盯盘笔记</div>';
  body.querySelectorAll('[data-file] img').forEach(img=>{const d=img.parentElement.dataset;img.src=notes[d.note].attachments[d.file].data});
+ function updatePinButtons(){
+ body.querySelectorAll('[data-pin]').forEach(btn=>{
+ const pinned=watchPins.get(id)===notes[btn.dataset.pin].id;
+ btn.setAttribute('aria-pressed',String(pinned));btn.textContent=pinned?'取消钉住':'钉住';
+ btn.title=pinned?'恢复显示最新笔记':'在盯盘表格中优先显示此条笔记';
+ btn.closest('article').classList.toggle('is-pinned',pinned)
+ })
+ }
+ updatePinButtons();
  body.onclick=e=>{const btn=e.target.closest('button');if(!btn)return;const d=btn.dataset;
+ if(d.pin!==undefined){
+ const note=notes[d.pin];if(!records.some(x=>x.module==='watch'&&x.id===note.id&&x.instrumentId===id))return toast('笔记已变更，请重新打开');
+ void changePin(id,note.id);updatePinButtons();render();return
+ }
  if(d.edit!==undefined){dialog.close();openEdit(notes[d.edit].id)}
  else if(d.photo!==undefined)previewHistoryPhoto(notes[d.note].attachments,d.file);else if(d.file!==undefined)downloadAttachment(d.file,notes[d.note].attachments)};
  dialog.showModal();body.scrollTop=0;
  if(phoneSize.matches&&history.state?.watchDetail!==id){try{history.pushState({watchDetail:id},'')}catch{}}
 }
 function watchTableRows(rs){
- const latest=new Map(),counts=new Map(),byId=new Map(instruments.map(i=>[i.id,i])),byName=new Map(instruments.map(i=>[i.name,i]));
+ const pinned=new Map(),latest=new Map(),counts=new Map(),byId=new Map(instruments.map(i=>[i.id,i])),byName=new Map(instruments.map(i=>[i.name,i]));
  for(const r of rs){
  const i=byId.get(r.instrumentId)||byName.get(r.ticker);if(!i)continue;
  counts.set(i.id,(counts.get(i.id)||0)+1);
+ if(watchPins.get(i.id)===r.id)pinned.set(i.id,r);
  const old=latest.get(i.id);
  if(!old||(r.date||'')>(old.date||'')||((r.date||'')===(old.date||'')&&(Date.parse(r.created)||0)>(Date.parse(old.created)||0)))latest.set(i.id,r)
  }
  return orderedInstruments().filter(i=>watchMembership(i,watchSection)).map(i=>{
- const r=latest.get(i.id);
- return {...(r||{id:null,content:'',date:'',status:'',attachments:[]}),instrumentId:i.id,ticker:i.name,tickerCode:i.code,noteCount:counts.get(i.id)||0}
+ const r=pinned.get(i.id)||latest.get(i.id);
+ return {...(r||{id:null,content:'',date:'',status:'',attachments:[]}),instrumentId:i.id,ticker:i.name,tickerCode:i.code,isPinned:pinned.has(i.id),noteCount:counts.get(i.id)||0}
  })
 }
 function marketRail(groups,counts){
@@ -896,7 +936,7 @@ function renderTable(rs){
  const base=watchTableRows(rs),q=document.getElementById('search').value.toLowerCase().trim(),cats=instrumentSortCategories();
  const arr=base.filter(r=>{const m=watchMeta(r);return recordMatches(r,q)&&Object.keys(watchFilters).every(k=>!watchFilters[k]||watchFilters[k]===m[k])});
  const counts=countCategories(arr,r=>watchMeta(r).category),groups=cats.filter(c=>counts[c]);
- let html=watchFilterBar(cats,base.length,arr.length)+`<div class="tablewrap"><table class="table category-table watch-table"><colgroup><col class="watch-name-col"><col class="watch-note-col"><col class="watch-date-col"><col class="watch-action-col"></colgroup><thead><tr><th>标的</th><th>最新笔记内容</th><th>记录日期</th><th>操作</th></tr></thead><tbody>`;
+ let html=watchFilterBar(cats,base.length,arr.length)+`<div class="tablewrap"><table class="table category-table watch-table"><colgroup><col class="watch-name-col"><col class="watch-note-col"><col class="watch-date-col"><col class="watch-action-col"></colgroup><thead><tr><th>标的</th><th>${arr.some(r=>r.isPinned)?'笔记内容':'最新笔记内容'}</th><th>记录日期</th><th>操作</th></tr></thead><tbody>`;
  let lastCategory=null;
  for(const r of arr){
  const meta=watchMeta(r),category=meta.category;
@@ -1075,5 +1115,5 @@ function setupMobile(){
  if(history.state?.watchDetail)history.replaceState(null,'')
 }
 setupMobile();
-(async()=>{const app=document.querySelector('.app');app.inert=true;try{await restoreCache();cacheHint();migrateInstruments();await init()}finally{app.inert=false}})();
+(async()=>{const app=document.querySelector('.app');app.inert=true;try{await restoreCache();await restorePins();cacheHint();migrateInstruments();await init()}finally{app.inert=false}})();
 </script></body></html>
